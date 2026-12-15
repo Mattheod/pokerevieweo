@@ -525,6 +525,9 @@ img.absente { visibility: hidden; }
 .nombre { color: var(--gris); font-weight: 600; margin-bottom: 0.75rem; }
 
 #resultats { scroll-margin-top: 1rem; transition: opacity 0.15s; }
+/* Après un clic, le focus arrive sur toute la zone : il se voit sur le nombre, pas autour des cartes. */
+#resultats:focus-visible { outline: none; }
+#resultats:focus-visible .nombre { color: var(--encre); text-decoration: underline 3px; text-underline-offset: 0.3em; }
 #resultats[aria-busy="true"] { opacity: 0.45; }
 #resultats[aria-busy="true"] .nombre::after { content: ", chargement"; }
 

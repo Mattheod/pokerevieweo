@@ -58,12 +58,14 @@ Le texte posé dessus est blanc ou noir selon ce qui passe la barre des 4,5.
 
 ## Écrans
 
+La liste n'a pas de palier : la grille met autant de colonnes que la largeur le permet, d'une seule sur un téléphone à quatre au-dessus de 1180 px. Le reste change par étapes.
+
 | Largeur | Ce qui change |
 |---|---|
-| Moins de 640 px | Une colonne. Dans la liste, l'image passe à gauche du titre. Les types défilent du doigt. |
-| De 640 à 830 px | Deux colonnes de cartes. La une défile du doigt. |
+| Moins de 640 px | Dans la liste, l'image passe à gauche du titre. Les types défilent du doigt. |
+| Moins de 830 px | La une défile du doigt. |
 | De 830 à 1120 px | Trois cartes à la une, classement en ligne dessous. |
-| Plus de 1120 px | La une et le classement côte à côte, quatre colonnes de cartes. |
+| Plus de 1120 px | La une et le classement côte à côte. |
 
 Le menu se replie sous 900 px. Les tableaux deviennent des fiches sous 960 px.
 
