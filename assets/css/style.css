@@ -415,6 +415,8 @@ legend { padding: 0 0 0.35rem; }
 /* Reste visible si l'illustration ne se charge pas. */
 .carte-embleme { position: absolute; inset: 11%; width: 78%; height: 78%; color: var(--type); opacity: 0.3; }
 
+img.absente { visibility: hidden; }
+
 .carte-titre { font: 700 1.15rem/1.25 var(--titres); }
 .carte-titre a { color: inherit; text-decoration: none; }
 .carte-titre a::after { content: ""; position: absolute; inset: 0; }

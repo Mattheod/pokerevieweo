@@ -79,7 +79,7 @@ Chaque page charge `commun.js`, plus les fichiers dont elle a besoin. Aucune bib
 
 | Fichier | Rôle |
 |---|---|
-| `commun.js` | Menu du téléphone, messages, confirmation avant une suppression, blocage du double envoi |
+| `commun.js` | Menu du téléphone, messages, confirmation avant une suppression, blocage du double envoi, remplacement des images injoignables |
 | `likes.js` | Like en AJAX avec `fetch`, sans recharger la page |
 | `filtres.js` | Recherche, filtres, tri et pages sans recharger la page |
 | `formulaire.js` | Aperçu de la carte pendant l'écriture, deux types au plus, compteur de caractères |
