@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 780" width="1420" height="780" font-family="'Segoe UI', Arial, sans-serif" role="img" aria-label="MCD : modèle conceptuel de données">
+<rect width="1420" height="780" fill="#ffffff"/>
+<text x="50" y="56" font-size="28" font-weight="700" fill="#1b1c22">MCD : modèle conceptuel de données</text>
+<text x="50" y="86" font-size="17" fill="#555b66">Méthode Merise. L'identifiant de chaque entité est souligné.</text>
+<line x1="290" y1="215" x2="360" y2="215" stroke="#1b1c22" stroke-width="2"/>
+<line x1="544" y1="215" x2="615" y2="215" stroke="#1b1c22" stroke-width="2"/>
+<line x1="290" y1="335" x2="360" y2="335" stroke="#1b1c22" stroke-width="2"/>
+<line x1="544" y1="335" x2="615" y2="335" stroke="#1b1c22" stroke-width="2"/>
+<line x1="865" y1="270" x2="925" y2="270" stroke="#c81e32" stroke-width="2"/>
+<line x1="1135" y1="270" x2="1190" y2="270" stroke="#c81e32" stroke-width="2"/>
+<line x1="740" y1="394" x2="740" y2="456" stroke="#1b1c22" stroke-width="2"/>
+<line x1="740" y1="524" x2="740" y2="590" stroke="#1b1c22" stroke-width="2"/>
+<rect x="50" y="140" width="240" height="222" rx="8" fill="#ffffff" stroke="#1b1c22" stroke-width="2"/>
+<path d="M50 184V148a8 8 0 0 1 8-8h224a8 8 0 0 1 8 8v36z" fill="#1b1c22"/>
+<text x="170.0" y="169" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">USER</text>
+<text x="68" y="209.0" font-size="17" fill="#1b1c22" font-weight="600" text-decoration="underline">id</text>
+<text x="68" y="243.0" font-size="17" fill="#1b1c22">pseudo</text>
+<text x="68" y="277.0" font-size="17" fill="#1b1c22">email</text>
+<text x="68" y="311.0" font-size="17" fill="#1b1c22">password</text>
+<text x="68" y="345.0" font-size="17" fill="#1b1c22">role</text>
+<rect x="615" y="138" width="250" height="256" rx="8" fill="#ffffff" stroke="#1b1c22" stroke-width="2"/>
+<path d="M615 182V146a8 8 0 0 1 8-8h234a8 8 0 0 1 8 8v36z" fill="#1b1c22"/>
+<text x="740.0" y="167" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">CRITIQUE</text>
+<text x="633" y="207.0" font-size="17" fill="#1b1c22" font-weight="600" text-decoration="underline">id</text>
+<text x="633" y="241.0" font-size="17" fill="#1b1c22">titre</text>
+<text x="633" y="275.0" font-size="17" fill="#1b1c22">contenu</text>
+<text x="633" y="309.0" font-size="17" fill="#1b1c22">note</text>
+<text x="633" y="343.0" font-size="17" fill="#1b1c22">date_creation</text>
+<rect x="617" y="355.0" width="246" height="32" fill="#fdecee"/>
+<text x="633" y="377.0" font-size="17" fill="#c81e32">statut</text>
+<rect x="1190" y="210" width="190" height="120" rx="8" fill="#ffffff" stroke="#c81e32" stroke-width="2"/>
+<path d="M1190 254V218a8 8 0 0 1 8-8h174a8 8 0 0 1 8 8v36z" fill="#c81e32"/>
+<text x="1285.0" y="239" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">POKEMON</text>
+<text x="1208" y="279.0" font-size="17" fill="#1b1c22" font-weight="600" text-decoration="underline">id</text>
+<text x="1208" y="313.0" font-size="17" fill="#1b1c22">nom</text>
+<rect x="630" y="590" width="220" height="120" rx="8" fill="#ffffff" stroke="#1b1c22" stroke-width="2"/>
+<path d="M630 634V598a8 8 0 0 1 8-8h204a8 8 0 0 1 8 8v36z" fill="#1b1c22"/>
+<text x="740.0" y="619" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">CATEGORIE</text>
+<text x="648" y="659.0" font-size="17" fill="#1b1c22" font-weight="600" text-decoration="underline">id</text>
+<text x="648" y="693.0" font-size="17" fill="#1b1c22">nom</text>
+<ellipse cx="452" cy="215" rx="92" ry="34" fill="#ffffff" stroke="#1b1c22" stroke-width="2"/>
+<text x="452" y="221" font-size="17" font-weight="600" fill="#1b1c22" text-anchor="middle">RÉDIGER</text>
+<ellipse cx="452" cy="335" rx="92" ry="34" fill="#ffffff" stroke="#1b1c22" stroke-width="2"/>
+<text x="452" y="341" font-size="17" font-weight="600" fill="#1b1c22" text-anchor="middle">LIKER</text>
+<ellipse cx="1030" cy="270" rx="105" ry="34" fill="#ffffff" stroke="#c81e32" stroke-width="2"/>
+<text x="1030" y="276" font-size="17" font-weight="600" fill="#c81e32" text-anchor="middle">CONCERNER</text>
+<ellipse cx="740" cy="490" rx="92" ry="34" fill="#ffffff" stroke="#1b1c22" stroke-width="2"/>
+<text x="740" y="496" font-size="17" font-weight="600" fill="#1b1c22" text-anchor="middle">CLASSER</text>
+<text x="325" y="205" font-size="18" font-weight="700" fill="#1b1c22" text-anchor="middle">0,n</text>
+<text x="580" y="205" font-size="18" font-weight="700" fill="#1b1c22" text-anchor="middle">1,1</text>
+<text x="325" y="325" font-size="18" font-weight="700" fill="#1b1c22" text-anchor="middle">0,n</text>
+<text x="580" y="325" font-size="18" font-weight="700" fill="#1b1c22" text-anchor="middle">0,n</text>
+<text x="895" y="260" font-size="18" font-weight="700" fill="#c81e32" text-anchor="middle">1,1</text>
+<text x="1162" y="260" font-size="18" font-weight="700" fill="#c81e32" text-anchor="middle">0,n</text>
+<text x="754" y="430" font-size="18" font-weight="700" fill="#1b1c22" text-anchor="start">1,n</text>
+<text x="754" y="564" font-size="18" font-weight="700" fill="#1b1c22" text-anchor="start">0,n</text>
+<rect x="50" y="480" width="22" height="22" rx="4" fill="#1b1c22"/>
+<text x="82" y="497" font-size="16" fill="#1b1c22">Schéma donné dans le sujet</text>
+<rect x="50" y="514" width="22" height="22" rx="4" fill="#c81e32"/>
+<text x="82" y="531" font-size="16" fill="#1b1c22">Ajout du groupe 6</text>
+<text x="905" y="470" font-size="18" font-weight="700" fill="#1b1c22">Comment le lire</text>
+<text x="905" y="504" font-size="16" font-weight="400" fill="#555b66">Un user rédige 0 à n critiques, une critique a un seul auteur.</text>
+<text x="905" y="538" font-size="16" font-weight="400" fill="#555b66">Un user like 0 à n critiques, une critique reçoit 0 à n likes.</text>
+<text x="905" y="572" font-size="16" font-weight="400" fill="#555b66">Une critique concerne un seul Pokémon.</text>
+<text x="905" y="606" font-size="16" font-weight="400" fill="#555b66">Une critique est classée dans 1 à n types (2 au plus, vérifié en PHP).</text>
+</svg>

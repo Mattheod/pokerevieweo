@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 780" width="1420" height="780" font-family="'Segoe UI', Arial, sans-serif" role="img" aria-label="MLD : modèle logique de données">
+<rect width="1420" height="780" fill="#ffffff"/>
+<text x="50" y="56" font-size="28" font-weight="700" fill="#1b1c22">MLD : modèle logique de données</text>
+<text x="50" y="86" font-size="17" fill="#555b66">PK : clé primaire. FK : clé étrangère, la flèche va vers la table de référence.</text>
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555b66"/></marker><marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c81e32"/></marker></defs>
+<path d="M560 397H395V203H342" fill="none" stroke="#555b66" stroke-width="2" stroke-linejoin="round" marker-end="url(#f)"/>
+<path d="M340 597H455V199H558" fill="none" stroke="#555b66" stroke-width="2" stroke-linejoin="round" marker-end="url(#f)"/>
+<path d="M560 603H510V187H558" fill="none" stroke="#555b66" stroke-width="2" stroke-linejoin="round" marker-end="url(#f)"/>
+<path d="M50 563H24V203H48" fill="none" stroke="#555b66" stroke-width="2" stroke-linejoin="round" marker-end="url(#f)"/>
+<path d="M890 431H985V203H1078" fill="none" stroke="#c81e32" stroke-width="2" stroke-linejoin="round" marker-end="url(#fr)"/>
+<path d="M890 637H985V603H1078" fill="none" stroke="#555b66" stroke-width="2" stroke-linejoin="round" marker-end="url(#f)"/>
+<rect x="50" y="140" width="290" height="222" rx="8" fill="#ffffff" stroke="#1b1c22" stroke-width="2"/>
+<path d="M50 184V148a8 8 0 0 1 8-8h274a8 8 0 0 1 8 8v36z" fill="#1b1c22"/>
+<text x="195.0" y="169" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">user</text>
+<rect x="68" y="192.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="85" y="208.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">PK</text>
+<text x="152" y="209.0" font-size="17" fill="#1b1c22" font-weight="600" text-decoration="underline">id</text>
+<text x="152" y="243.0" font-size="17" fill="#1b1c22">pseudo</text>
+<text x="152" y="277.0" font-size="17" fill="#1b1c22">email</text>
+<text x="152" y="311.0" font-size="17" fill="#1b1c22">password</text>
+<text x="152" y="345.0" font-size="17" fill="#1b1c22">role</text>
+<rect x="560" y="130" width="330" height="324" rx="8" fill="#ffffff" stroke="#1b1c22" stroke-width="2"/>
+<path d="M560 174V138a8 8 0 0 1 8-8h314a8 8 0 0 1 8 8v36z" fill="#1b1c22"/>
+<text x="725.0" y="159" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">critique</text>
+<rect x="578" y="182.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="595" y="198.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">PK</text>
+<text x="662" y="199.0" font-size="17" fill="#1b1c22" font-weight="600" text-decoration="underline">id</text>
+<text x="662" y="233.0" font-size="17" fill="#1b1c22">titre</text>
+<text x="662" y="267.0" font-size="17" fill="#1b1c22">contenu</text>
+<text x="662" y="301.0" font-size="17" fill="#1b1c22">note</text>
+<text x="662" y="335.0" font-size="17" fill="#1b1c22">date_creation</text>
+<rect x="562" y="347.0" width="326" height="32" fill="#fdecee"/>
+<text x="662" y="369.0" font-size="17" fill="#c81e32">statut</text>
+<rect x="578" y="386.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="595" y="402.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">FK</text>
+<text x="662" y="403.0" font-size="17" fill="#1b1c22">id_user</text>
+<rect x="562" y="415.0" width="326" height="32" fill="#fdecee"/>
+<rect x="578" y="420.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="595" y="436.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">FK</text>
+<text x="662" y="437.0" font-size="17" fill="#c81e32">id_pokemon</text>
+<rect x="1080" y="140" width="290" height="120" rx="8" fill="#ffffff" stroke="#c81e32" stroke-width="2"/>
+<path d="M1080 184V148a8 8 0 0 1 8-8h274a8 8 0 0 1 8 8v36z" fill="#c81e32"/>
+<text x="1225.0" y="169" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">pokemon</text>
+<rect x="1098" y="192.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="1115" y="208.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">PK</text>
+<text x="1182" y="209.0" font-size="17" fill="#1b1c22" font-weight="600" text-decoration="underline">id (n° Pokédex)</text>
+<text x="1182" y="243.0" font-size="17" fill="#1b1c22">nom</text>
+<rect x="50" y="500" width="290" height="120" rx="8" fill="#ffffff" stroke="#1b1c22" stroke-width="2"/>
+<path d="M50 544V508a8 8 0 0 1 8-8h274a8 8 0 0 1 8 8v36z" fill="#1b1c22"/>
+<text x="195.0" y="529" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">like</text>
+<rect x="68" y="552.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="85" y="568.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">PK</text>
+<rect x="110" y="552.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="127" y="568.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">FK</text>
+<text x="152" y="569.0" font-size="17" fill="#1b1c22" font-weight="600" text-decoration="underline">id_user</text>
+<rect x="68" y="586.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="85" y="602.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">PK</text>
+<rect x="110" y="586.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="127" y="602.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">FK</text>
+<text x="152" y="603.0" font-size="17" fill="#1b1c22" font-weight="600" text-decoration="underline">id_critique</text>
+<rect x="560" y="540" width="330" height="120" rx="8" fill="#ffffff" stroke="#1b1c22" stroke-width="2"/>
+<path d="M560 584V548a8 8 0 0 1 8-8h314a8 8 0 0 1 8 8v36z" fill="#1b1c22"/>
+<text x="725.0" y="569" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">critique_categorie</text>
+<rect x="578" y="592.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="595" y="608.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">PK</text>
+<rect x="620" y="592.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="637" y="608.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">FK</text>
+<text x="662" y="609.0" font-size="17" fill="#1b1c22" font-weight="600" text-decoration="underline">id_critique</text>
+<rect x="578" y="626.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="595" y="642.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">PK</text>
+<rect x="620" y="626.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="637" y="642.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">FK</text>
+<text x="662" y="643.0" font-size="17" fill="#1b1c22" font-weight="600" text-decoration="underline">id_categorie</text>
+<rect x="1080" y="540" width="290" height="120" rx="8" fill="#ffffff" stroke="#1b1c22" stroke-width="2"/>
+<path d="M1080 584V548a8 8 0 0 1 8-8h274a8 8 0 0 1 8 8v36z" fill="#1b1c22"/>
+<text x="1225.0" y="569" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">categorie</text>
+<rect x="1098" y="592.0" width="34" height="22" rx="4" fill="none" stroke="#8b919c"/>
+<text x="1115" y="608.0" font-size="13" font-weight="700" fill="#555b66" text-anchor="middle">PK</text>
+<text x="1182" y="609.0" font-size="17" fill="#1b1c22" font-weight="600" text-decoration="underline">id</text>
+<text x="1182" y="643.0" font-size="17" fill="#1b1c22">nom</text>
+<rect x="1080" y="320" width="22" height="22" rx="4" fill="#1b1c22"/>
+<text x="1112" y="337" font-size="16" fill="#1b1c22">Schéma donné dans le sujet</text>
+<rect x="1080" y="354" width="22" height="22" rx="4" fill="#c81e32"/>
+<text x="1112" y="371" font-size="16" fill="#1b1c22">Ajout du groupe 6</text>
+<text x="50" y="735" font-size="16" fill="#555b66">Les associations LIKER et CLASSER du MCD sont devenues deux tables, parce qu'elles relient plusieurs lignes à plusieurs lignes.</text>
+</svg>
