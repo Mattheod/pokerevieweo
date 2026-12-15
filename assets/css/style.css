@@ -236,6 +236,19 @@ a:hover { color: var(--encre); }
 
 .bouton-danger { background: var(--blanc); border-color: var(--rouge); color: #b3192b; }
 
+/* Un bouton qui a l'allure d'un lien. */
+.lien {
+    justify-self: start;
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: #b3192b;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+.lien:hover { color: var(--encre); }
+
 /* Formulaires */
 .formulaire { display: grid; gap: 1.5rem; }
 

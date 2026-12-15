@@ -27,5 +27,5 @@ afficher('inscription', [
     'pseudo' => $pseudo,
     'email' => $email,
     'erreurs' => $erreurs,
-    'scripts' => ['inscription'],
+    'scripts' => ['mot_de_passe'],
 ]);
