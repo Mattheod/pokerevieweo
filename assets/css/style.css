@@ -293,6 +293,26 @@ legend { padding: 0 0 0.35rem; }
         radial-gradient(circle, var(--blanc) 18%, var(--encre) 20% 32%, transparent 34%),
         linear-gradient(var(--rouge) 43%, var(--encre) 43% 57%, var(--blanc) 57%);
 }
+/* Message affiché par JavaScript, en bas de l'écran. */
+.notification {
+    position: fixed;
+    left: 50%;
+    bottom: 1rem;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: min(100% - 2rem, 36rem);
+    padding: 0.75rem 0.75rem 0.75rem 1.1rem;
+    translate: -50%;
+    background: var(--encre);
+    border-radius: var(--rayon);
+    color: var(--blanc);
+}
+.notification p { flex: 1; }
+.notification a { color: inherit; font-weight: 600; }
+.notification :focus-visible { outline-color: var(--blanc); }
+
 .ball-vide {
     border-color: #8a8e9b;
     background: linear-gradient(transparent 45%, #8a8e9b 45% 55%, transparent 55%);
