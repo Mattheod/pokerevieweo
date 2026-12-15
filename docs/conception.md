@@ -70,7 +70,7 @@ Pourquoi le type est rattaché à la critique et pas au Pokémon : c'est ce que 
 | `inscription.php`, `connexion.php`, `deconnexion.php` | Comptes |
 | `tableau_de_bord.php` | Espace du critique : ses chiffres et ses critiques |
 | `publier.php`, `modifier.php`, `supprimer.php` | Écriture d'une critique |
-| `admin.php`, `admin_critiques.php`, `admin_utilisateurs.php` | Administration |
+| `admin_critiques.php`, `admin_utilisateurs.php` | Administration : modération et comptes |
 | `ajax_critiques.php`, `ajax_like.php` | Réponses pour le JavaScript |
 
 ## Choix techniques
@@ -87,7 +87,7 @@ Nous avons retenu la première. Le passage aux classes serait l'étape suivante.
 
 **Filtrage de la liste.** PHP fabrique les cartes, JavaScript va chercher le morceau de page avec `fetch` et le remplace. Il n'y a qu'un seul modèle de carte, écrit en PHP, et les filtres marchent même sans JavaScript (formulaire en GET).
 
-**Pas de Bootstrap.** C'était un bonus. Tout le CSS est écrit à la main, avec Grid, Flexbox et des variables.
+**Pas de Bootstrap.** C'était un bonus. Tout le CSS est écrit à la main, avec Grid, Flexbox et des variables. Les choix visuels sont expliqués dans la [charte graphique](charte-graphique.md).
 
 ## Sécurité
 
@@ -96,6 +96,7 @@ Nous avons retenu la première. Le passage aux classes serait l'étape suivante.
 | Injection SQL | Requêtes préparées PDO partout, jamais de valeur collée dans le SQL |
 | XSS | Tout texte affiché passe par `e()` (`htmlspecialchars`) |
 | Vol de mots de passe | `password_hash()` et `password_verify()`, aucun mot de passe en clair |
+| Script ajouté par un pirate | En-tête `Content-Security-Policy` : le navigateur refuse tout script qui ne vient pas de nos fichiers |
 | CSRF | Jeton secret dans chaque formulaire et dans les requêtes de like |
 | Accès par l'adresse | Chaque page vérifie le rôle côté serveur, pas seulement dans le menu |
 | Fixation de session | `session_regenerate_id()` à la connexion, cookie `HttpOnly` et `SameSite` |
