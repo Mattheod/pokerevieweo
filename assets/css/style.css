@@ -724,4 +724,5 @@ dialog div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
+    a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
 }
