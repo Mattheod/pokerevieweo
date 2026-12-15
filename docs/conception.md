@@ -73,6 +73,22 @@ Pourquoi le type est rattaché à la critique et pas au Pokémon : c'est ce que 
 | `admin_critiques.php`, `admin_utilisateurs.php` | Administration : modération et comptes |
 | `ajax_critiques.php`, `ajax_like.php` | Réponses pour le JavaScript |
 
+## JavaScript
+
+Chaque page charge `commun.js`, plus les fichiers dont elle a besoin. Aucune bibliothèque.
+
+| Fichier | Rôle |
+|---|---|
+| `commun.js` | Menu du téléphone, messages, confirmation avant une suppression, blocage du double envoi |
+| `likes.js` | Like en AJAX avec `fetch`, sans recharger la page |
+| `filtres.js` | Recherche, filtres, tri et pages sans recharger la page |
+| `formulaire.js` | Aperçu de la carte pendant l'écriture, deux types au plus, compteur de caractères |
+| `mot_de_passe.js` | Afficher ou masquer le mot de passe, aide à la saisie |
+| `admin.js` | Recherche instantanée dans les tableaux d'administration |
+| `brillance.js` | Reflet des cartes à la une, qui suit la souris |
+
+Le JavaScript aide à la saisie, mais PHP revérifie tout : un visiteur peut désactiver JavaScript ou envoyer ses propres requêtes.
+
 ## Choix techniques
 
 **Organisation du code.** Nous avons comparé trois façons de faire :
