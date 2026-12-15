@@ -83,7 +83,7 @@ pokerevieweo/
   views/       le HTML des pages, sans requête SQL
   assets/      CSS, JavaScript et icônes
   sql/         création de la base, données de départ, requêtes expliquées
-  docs/        conception, charte graphique, captures
+  docs/        conception, charte graphique, captures, présentation
 ```
 
 Une page lit la demande, appelle des fonctions de `includes/`, puis affiche une vue. Par exemple, `publier.php` vérifie le rôle, contrôle la saisie avec `valider_critique()`, enregistre avec `creer_critique()` et redirige vers la critique.
@@ -92,6 +92,7 @@ Une page lit la demande, appelle des fonctions de `includes/`, puis affiche une 
 
 - [Conception](docs/conception.md) : droits de chaque rôle, règles de gestion, MCD et MLD, choix techniques, sécurité
 - [Charte graphique](docs/charte-graphique.md) : couleurs, polices et raison de chaque choix
+- [Présentation](docs/presentation/soutenance.pptx) : les diapos de la soutenance, avec une [copie en PDF](docs/presentation/soutenance.pdf)
 - [Requêtes expliquées](sql/3_requetes.sql) : les requêtes importantes du site, à lancer une par une
 
 ## Crédits
