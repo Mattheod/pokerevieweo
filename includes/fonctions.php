@@ -101,7 +101,7 @@ function extrait(string $texte, int $longueur): string
         return $texte;
     }
     $debut = mb_substr($texte, 0, $longueur);
-    return mb_substr($debut, 0, mb_strrpos($debut, ' ') ?: $longueur) . '…';
+    return rtrim(mb_substr($debut, 0, mb_strrpos($debut, ' ') ?: $longueur), ' ,;:.') . '…';
 }
 
 // « Électrik » devient « electrik » : nom de classe CSS et d'icône.

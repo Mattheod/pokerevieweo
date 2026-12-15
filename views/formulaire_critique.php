@@ -12,7 +12,7 @@
         <select id="id_pokemon" name="id_pokemon" required<?= attributs_erreur($erreurs, 'id_pokemon') ?>>
             <option value="">Choisir un Pokémon</option>
             <?php foreach ($pokemons as $pokemon): ?>
-                <option value="<?= $pokemon['id'] ?>"<?= $saisie['id_pokemon'] === $pokemon['id'] ? ' selected' : '' ?>><?= numero_pokedex($pokemon['id']) ?> <?= e($pokemon['nom']) ?></option>
+                <option value="<?= $pokemon['id'] ?>" data-nom="<?= e($pokemon['nom']) ?>"<?= $saisie['id_pokemon'] === $pokemon['id'] ? ' selected' : '' ?>><?= numero_pokedex($pokemon['id']) ?> <?= e($pokemon['nom']) ?></option>
             <?php endforeach ?>
         </select>
         <?= erreur_champ($erreurs, 'id_pokemon') ?>
@@ -22,7 +22,7 @@
         <legend>Type <span class="aide">un ou deux</span></legend>
         <?php foreach ($categories as $categorie): ?>
             <label class="puce type-<?= slug($categorie['nom']) ?>">
-                <input type="checkbox" name="types[]" value="<?= $categorie['id'] ?>"<?= in_array($categorie['id'], $saisie['types'], true) ? ' checked' : '' ?>>
+                <input type="checkbox" name="types[]" value="<?= $categorie['id'] ?>" data-type="<?= slug($categorie['nom']) ?>"<?= in_array($categorie['id'], $saisie['types'], true) ? ' checked' : '' ?>>
                 <span>
                     <svg aria-hidden="true"><use href="assets/img/types.svg#<?= slug($categorie['nom']) ?>"></use></svg>
                     <?= e($categorie['nom']) ?>
@@ -56,7 +56,7 @@
         <?= erreur_champ($erreurs, 'contenu') ?>
     </div>
 
-    <aside class="apercu" id="apercu" aria-hidden="true" hidden>
+    <aside class="apercu" id="apercu" data-image="<?= image_pokemon(0) ?>" aria-hidden="true" hidden>
         <h2>Aperçu</h2>
         <div class="carte">
             <div class="carte-tete">
@@ -64,6 +64,7 @@
                 <p class="carte-numero"></p>
             </div>
             <div class="carte-image">
+                <svg class="carte-embleme"><use href="#"></use></svg>
                 <ul class="types"></ul>
             </div>
             <p class="note"></p>
