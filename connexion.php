@@ -30,6 +30,7 @@ if (est_post()) {
 
 afficher('connexion', [
     'titre' => 'Connexion',
+    'scripts' => ['mot_de_passe'],
     'email' => $email,
     'erreur' => $erreur,
 ]);

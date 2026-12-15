@@ -33,7 +33,7 @@ $actions = [
             </thead>
             <tbody>
                 <?php foreach ($critiques as $critique): ?>
-                    <tr>
+                    <tr data-recherche="<?= e("{$critique['titre']} {$critique['pokemon']} {$critique['pseudo']} " . NOMS_STATUTS[$critique['statut']]) ?>">
                         <th scope="row">
                             <a href="critique.php?id=<?= $critique['id'] ?>"><?= e($critique['titre']) ?></a>
                             <span class="tableau-detail"><?= e($critique['pokemon']) ?>, <?= date_fr($critique['date_creation']) ?></span>

@@ -15,13 +15,13 @@ $actuel = fn (string ...$pages): string => in_array($page, $pages, true) ? ' ari
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/types.css">
-    <script src="assets/js/commun.js" defer></script>
+    <script src="assets/js/commun.js" type="module"></script>
     <?php foreach ($scripts ?? [] as $script): ?>
-        <script src="assets/js/<?= e($script) ?>.js" defer></script>
+        <script src="assets/js/<?= e($script) ?>.js" type="module"></script>
     <?php endforeach ?>
 </head>
 <body>
-<a class="evitement" href="#contenu">Aller au contenu</a>
+<a class="evitement" href="#principal">Aller au contenu</a>
 
 <header class="entete">
     <div class="entete-contenu">
@@ -57,7 +57,7 @@ $actuel = fn (string ...$pages): string => in_array($page, $pages, true) ? ' ari
     </div>
 </header>
 
-<main class="page" id="contenu">
+<main class="page" id="principal">
     <?php foreach ($flashs as $flash): ?>
         <p class="alerte alerte-<?= e($flash['type']) ?>" role="status"><?= e($flash['message']) ?></p>
     <?php endforeach ?>

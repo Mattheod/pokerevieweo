@@ -22,7 +22,7 @@
         </thead>
         <tbody>
             <?php foreach ($users as $user): ?>
-                <tr>
+                <tr data-recherche="<?= e("{$user['pseudo']} {$user['email']} " . NOMS_ROLES[$user['role']]) ?>">
                     <th scope="row"><?= e($user['pseudo']) ?></th>
                     <td data-titre="Email"><?= e($user['email']) ?></td>
                     <td data-titre="Critiques"><?= e($user['nb_critiques']) ?></td>
