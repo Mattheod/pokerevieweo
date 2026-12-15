@@ -4,6 +4,8 @@ require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/fonctions.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/utilisateurs.php';
+require_once __DIR__ . '/critiques.php';
+require_once __DIR__ . '/likes.php';
 
 // Le détail de l'erreur va dans le journal, jamais à l'écran.
 set_exception_handler(function (Throwable $e): void {

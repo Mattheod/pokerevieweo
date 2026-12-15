@@ -5,8 +5,8 @@ exiger_role(ROLE_ADMIN);
 
 if (est_post()) {
     verifier_csrf();
-    $cible = trouver_user((int) post('id_user'));
-    $role = (int) post('role');
+    $cible = trouver_user(entier(post('id_user')));
+    $role = entier(post('role'));
 
     if ($cible === null) {
         flash('erreur', "Ce compte n'existe plus.");
