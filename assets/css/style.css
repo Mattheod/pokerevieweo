@@ -58,7 +58,7 @@ h1, h2, h3 {
 main { overflow-wrap: anywhere; }
 .bouton, .like, .type, .statut, .onglets, .tableau thead, .tableau [data-titre="Note"] { white-space: nowrap; }
 
-h1 { font-size: clamp(1.9rem, 1.3rem + 2.6vw, 2.9rem); }
+h1 { font-size: min(clamp(1.9rem, 1.3rem + 2.6vw, 2.9rem), 11vw); }
 h2 { font-size: clamp(1.4rem, 1.2rem + 0.9vw, 1.8rem); }
 
 a { color: #b3192b; text-underline-offset: 0.15em; }
@@ -130,7 +130,7 @@ a:hover { color: var(--encre); }
 .logo {
     padding: 0.4rem 0;
     color: var(--blanc);
-    font: 700 1.7rem/1.2 var(--titres);
+    font: 700 min(1.7rem, 8.5vw)/1.2 var(--titres);
     text-decoration: none;
 }
 .logo:hover { color: var(--blanc); text-decoration: underline; }
@@ -250,9 +250,9 @@ a:hover { color: var(--encre); }
 .lien:hover { color: var(--encre); }
 
 /* Formulaires */
-.formulaire { display: grid; gap: 1.5rem; }
+.formulaire { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 
-.champ { display: grid; gap: 0.35rem; align-content: start; }
+.champ { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; align-content: start; }
 .champ label, legend { font-weight: 600; }
 legend { padding: 0 0 0.35rem; }
 
@@ -314,7 +314,7 @@ legend { padding: 0 0 0.35rem; }
 .notification :focus-visible { outline-color: var(--blanc); }
 
 /* Notes : une Poké Ball dessinée avec deux dégradés. */
-.note { display: flex; gap: 0.2rem; }
+.note { display: flex; flex-wrap: wrap; gap: 0.2rem; }
 
 .ball {
     flex: none;
@@ -428,6 +428,7 @@ img.absente { visibility: hidden; }
 
 .carte-pied {
     display: flex;
+    flex-wrap: wrap;
     align-items: end;
     justify-content: space-between;
     gap: 0.5rem;
@@ -572,13 +573,13 @@ img.absente { visibility: hidden; }
 /* Tableau de bord et administration */
 .titre-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 
-.bilan { display: flex; gap: clamp(1rem, 5vw, 3.5rem); }
+.bilan { display: flex; flex-wrap: wrap; gap: clamp(1rem, 5vw, 3.5rem); }
 .bilan div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .bilan dt { color: var(--gris); line-height: 1.35; text-wrap: balance; }
 .bilan dd { font: 700 clamp(2rem, 1.4rem + 2.6vw, 3rem)/1.1 var(--titres); white-space: nowrap; }
 .bilan small { font-size: 1rem; }
 
-.onglets { display: flex; gap: 0.5rem; border-bottom: 2px solid var(--encre); }
+.onglets { display: flex; flex-wrap: wrap; gap: 0 0.5rem; border-bottom: 2px solid var(--encre); }
 .onglets a {
     display: inline-flex;
     align-items: center;
@@ -604,7 +605,7 @@ img.absente { visibility: hidden; }
 .tableau-actions { white-space: nowrap; }
 .tableau-actions > * + * { margin-left: 0.25rem; }
 .tableau .bouton { padding: 0.2rem 0.8rem; font-size: 0.95rem; }
-.en-ligne select { min-height: 44px; padding: 0 0.5rem; background: var(--blanc); border: 1px solid var(--bord); border-radius: var(--rayon); }
+.en-ligne select { min-width: 0; min-height: 44px; padding: 0 0.5rem; background: var(--blanc); border: 1px solid var(--bord); border-radius: var(--rayon); }
 
 .statut { display: inline-block; padding: 0.1rem 0.5rem; border: 1px solid var(--bord); border-radius: 4px; font-size: 0.88rem; font-weight: 600; }
 .statut-0 { background: var(--encre); border-color: var(--encre); color: var(--blanc); }
@@ -666,7 +667,7 @@ dialog div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
     /* Dans la liste, l'image passe à gauche pour garder des titres lisibles. */
     .grille .carte {
         display: grid;
-        grid-template-columns: 6.75rem minmax(0, 1fr);
+        grid-template-columns: min(6.75rem, 40%) minmax(0, 1fr);
         grid-template-rows: auto auto 1fr auto;
         gap: 0.35rem 0.75rem;
         padding: 0.6rem;
@@ -676,6 +677,9 @@ dialog div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
     .grille .carte-extrait { display: none; }
     .grille .carte-titre { font-size: 1.1rem; }
     .grille .carte-pied { font-size: 0.82rem; }
+
+    /* Si la police est agrandie, un bouton long passe sur deux lignes. */
+    .bouton { white-space: normal; overflow-wrap: break-word; }
 
     .filtres .filtre-types {
         flex-wrap: nowrap;
@@ -693,7 +697,7 @@ dialog div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
     .tableau tr { padding: 0.75rem 1rem; background: var(--blanc); border: 1px solid var(--bord); border-radius: var(--rayon); }
     .tableau tr + tr { margin-top: 0.75rem; }
     .tableau th, .tableau td { padding: 0.25rem 0; border: 0; }
-    .tableau td[data-titre] { display: grid; grid-template-columns: 6rem 1fr; align-items: center; }
+    .tableau td[data-titre] { display: grid; grid-template-columns: minmax(0, 6rem) 1fr; align-items: center; }
     .tableau td[data-titre]::before { content: attr(data-titre); color: var(--gris); font-size: 0.9rem; }
     .tableau td[data-titre] > * { justify-self: start; }
     .tableau .tableau-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.5rem; white-space: normal; }
@@ -720,9 +724,9 @@ dialog div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 /* Contraste élevé de Windows : garde les couleurs qui portent une information. */
 @media (forced-colors: active) {
     .ball, .type, .puce span { forced-color-adjust: none; }
+    a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
-    a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
 }
