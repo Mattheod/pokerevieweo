@@ -25,6 +25,12 @@ function post_brut(string $champ): string
     return is_string($valeur) ? $valeur : '';
 }
 
+// « 12 » donne 12. Tout ce qui n'est pas un nombre entier donne 0.
+function entier($valeur): int
+{
+    return (int) filter_var($valeur, FILTER_VALIDATE_INT);
+}
+
 function est_post(): bool
 {
     return $_SERVER['REQUEST_METHOD'] === 'POST';
@@ -127,4 +133,29 @@ function erreur_champ(array $erreurs, string $champ): string
 function attributs_erreur(array $erreurs, string $champ): string
 {
     return isset($erreurs[$champ]) ? ' aria-invalid="true" aria-describedby="erreur-' . $champ . '"' : '';
+}
+
+// 4.6667 devient « 4,7 » et 5.0000 devient « 5 ».
+function moyenne_fr($moyenne): string
+{
+    return str_replace(',0', '', number_format((float) $moyenne, 1, ',', ''));
+}
+
+function pluriel(int $nombre, string $mot): string
+{
+    return $nombre . ' ' . $mot . ($nombre > 1 ? 's' : '');
+}
+
+function repondre_json(int $code, array $donnees): void
+{
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($donnees, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// Petit dessin en pixels, celui des premiers jeux.
+function sprite_pokemon(int $numero): string
+{
+    return 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' . $numero . '.png';
 }

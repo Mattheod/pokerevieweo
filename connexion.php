@@ -7,7 +7,7 @@ if (est_connecte()) {
 
 // Lien « Se connecter pour liker » : après la connexion, retour sur cette critique.
 if (get('critique') !== '') {
-    $_SESSION['retour'] = 'critique.php?id=' . (int) get('critique');
+    $_SESSION['retour'] = 'critique.php?id=' . entier(get('critique'));
 }
 
 $email = '';

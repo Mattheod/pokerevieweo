@@ -49,7 +49,9 @@ function a_le_role(int $role): bool
 function exiger_role(int $role): void
 {
     if (!est_connecte()) {
-        $_SESSION['retour'] = basename($_SERVER['SCRIPT_NAME']) . '?' . ($_SERVER['QUERY_STRING'] ?? '');
+        if (!est_post()) {
+            $_SESSION['retour'] = basename($_SERVER['SCRIPT_NAME']) . '?' . ($_SERVER['QUERY_STRING'] ?? '');
+        }
         flash('info', 'Connecte-toi pour ouvrir cette page.');
         rediriger('connexion.php');
     }
