@@ -52,7 +52,7 @@ Le texte posé dessus est blanc ou noir selon ce qui passe la barre des 4,5.
 | Filtres juste au-dessus de la liste | Le résultat change sous les yeux de la personne qui filtre. |
 | Icônes dessinées pour le projet | Une par type, pour reconnaître le type même sans voir les couleurs. |
 | Coins arrondis : 14 px pour les cartes, 8 px pour les boutons et les champs, 4 px pour les étiquettes | Plus l'élément est grand, plus l'arrondi l'est. Une carte ne ressemble pas à un bouton. |
-| Reflet sur les cartes à la une, au survol | Une critique épinglée est rare, comme une carte brillante. C'est le seul effet animé du site. |
+| Reflet sur les cartes à la une, au survol | Une critique épinglée est rare, comme une carte brillante. C'est la seule animation décorative du site. |
 | Aucune ombre | Le cadre de couleur suffit à détacher la carte du fond. |
 | Thème clair seulement | La page est la moitié blanche de la Poké Ball, et les illustrations officielles sont faites pour un fond clair. |
 
@@ -73,3 +73,5 @@ Le menu se replie sous 900 px. Les tableaux deviennent des fiches sous 960 px.
 - Les boutons font au moins 44 px de haut.
 - Un lien « Aller au contenu » permet de sauter le menu.
 - Les animations s'arrêtent si le système demande de les réduire.
+- Le texte peut être agrandi à 200 % dans le navigateur, même sur un téléphone, sans rien couper.
+- En mode contraste élevé de Windows, les types et les notes gardent leurs couleurs, et la page active reste soulignée.

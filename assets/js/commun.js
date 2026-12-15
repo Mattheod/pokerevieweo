@@ -1,4 +1,4 @@
-// Chargé sur toutes les pages : menu du téléphone, messages, envoi des formulaires.
+// Chargé sur toutes les pages : menu du téléphone, images, messages, envoi des formulaires.
 
 // textContent affiche du texte, jamais du HTML : un titre piégé reste inoffensif.
 export function creer(balise, classe = '', texte = '') {
@@ -28,6 +28,22 @@ document.addEventListener('keydown', (evenement) => {
         boutonMenu.focus();
     }
 });
+
+// Images des Pokémon : si Internet est coupé, l'emblème du type reste seul sur la carte.
+
+for (const image of document.images) {
+    image.classList.toggle('absente', image.complete && image.naturalWidth === 0);
+}
+
+// Ces deux événements ne remontent pas : « true » les attrape avant qu'ils arrivent sur l'image.
+document.addEventListener('error', surveillerImage, true);
+document.addEventListener('load', surveillerImage, true);
+
+function surveillerImage(evenement) {
+    if (evenement.target.matches('img')) {
+        evenement.target.classList.toggle('absente', evenement.type === 'error');
+    }
+}
 
 // Messages en bas de l'écran
 
