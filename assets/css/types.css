@@ -1,0 +1,62 @@
+/* Le code couleur des 18 types. --type : la couleur. --sur-type : le texte posé dessus,
+   blanc ou noir selon ce qui donne au moins 4,5 de contraste. */
+
+:root {
+    --normal: #9fa19f;
+    --feu: #dd2a1b;
+    --eau: #1f70d8;
+    --plante: #4aa832;
+    --electrik: #fac000;
+    --glace: #3dcef3;
+    --combat: #f5820d;
+    --poison: #8f3fc9;
+    --sol: #8f5122;
+    --vol: #81b9ef;
+    --psy: #d92c6a;
+    --insecte: #91a119;
+    --roche: #afa981;
+    --spectre: #704170;
+    --dragon: #4f5fe0;
+    --tenebres: #5a4749;
+    --acier: #60a1b8;
+    --fee: #ef70ef;
+}
+
+.type-normal { --type: var(--normal); --sur-type: var(--encre); }
+.type-feu { --type: var(--feu); --sur-type: #fff; }
+.type-eau { --type: var(--eau); --sur-type: #fff; }
+.type-plante { --type: var(--plante); --sur-type: var(--encre); }
+.type-electrik { --type: var(--electrik); --sur-type: var(--encre); }
+.type-glace { --type: var(--glace); --sur-type: var(--encre); }
+.type-combat { --type: var(--combat); --sur-type: var(--encre); }
+.type-poison { --type: var(--poison); --sur-type: #fff; }
+.type-sol { --type: var(--sol); --sur-type: #fff; }
+.type-vol { --type: var(--vol); --sur-type: var(--encre); }
+.type-psy { --type: var(--psy); --sur-type: #fff; }
+.type-insecte { --type: var(--insecte); --sur-type: var(--encre); }
+.type-roche { --type: var(--roche); --sur-type: var(--encre); }
+.type-spectre { --type: var(--spectre); --sur-type: #fff; }
+.type-dragon { --type: var(--dragon); --sur-type: #fff; }
+.type-tenebres { --type: var(--tenebres); --sur-type: #fff; }
+.type-acier { --type: var(--acier); --sur-type: var(--encre); }
+.type-fee { --type: var(--fee); --sur-type: var(--encre); }
+
+/* Deuxième type de la critique : il colore la moitié du cadre. */
+.second-normal { --second: var(--normal); }
+.second-feu { --second: var(--feu); }
+.second-eau { --second: var(--eau); }
+.second-plante { --second: var(--plante); }
+.second-electrik { --second: var(--electrik); }
+.second-glace { --second: var(--glace); }
+.second-combat { --second: var(--combat); }
+.second-poison { --second: var(--poison); }
+.second-sol { --second: var(--sol); }
+.second-vol { --second: var(--vol); }
+.second-psy { --second: var(--psy); }
+.second-insecte { --second: var(--insecte); }
+.second-roche { --second: var(--roche); }
+.second-spectre { --second: var(--spectre); }
+.second-dragon { --second: var(--dragon); }
+.second-tenebres { --second: var(--tenebres); }
+.second-acier { --second: var(--acier); }
+.second-fee { --second: var(--fee); }

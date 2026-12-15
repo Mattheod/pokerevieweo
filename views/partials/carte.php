@@ -11,7 +11,7 @@ $note = $critique['note'];
     <div class="carte-image">
         <svg class="carte-embleme" aria-hidden="true"><use href="assets/img/types.svg#<?= $slugs[0] ?>"></use></svg>
         <img src="<?= image_pokemon($critique['id_pokemon']) ?>" alt="" width="475" height="475"
-             <?= $critique['statut'] === STATUT_EPINGLEE ? 'fetchpriority="high"' : 'loading="lazy"' ?>>
+             <?= !empty($une) ? 'fetchpriority="high"' : 'loading="lazy"' ?>>
         <?php require __DIR__ . '/types.php' ?>
     </div>
 

@@ -56,6 +56,22 @@
         <?= erreur_champ($erreurs, 'contenu') ?>
     </div>
 
+    <aside class="apercu" id="apercu" aria-hidden="true" hidden>
+        <h2>Aperçu</h2>
+        <div class="carte">
+            <div class="carte-tete">
+                <p class="carte-nom"></p>
+                <p class="carte-numero"></p>
+            </div>
+            <div class="carte-image">
+                <ul class="types"></ul>
+            </div>
+            <p class="note"></p>
+            <p class="carte-titre"></p>
+            <p class="carte-extrait"></p>
+        </div>
+    </aside>
+
     <div class="formulaire-actions">
         <button class="bouton" type="submit"><?= e($bouton) ?></button>
         <a href="<?= e($retour) ?>">Annuler</a>

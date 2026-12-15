@@ -24,35 +24,37 @@
         </div>
     </dl>
 
-    <h2>Mes critiques</h2>
-    <table class="tableau">
-        <thead>
-            <tr>
-                <th scope="col">Critique</th>
-                <th scope="col">Note</th>
-                <th scope="col">Likes</th>
-                <th scope="col">Date</th>
-                <th scope="col">Statut</th>
-                <th scope="col">Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($critiques as $critique): ?>
+    <section>
+        <h2>Mes critiques</h2>
+        <table class="tableau">
+            <thead>
                 <tr>
-                    <th scope="row">
-                        <a href="critique.php?id=<?= $critique['id'] ?>"><?= e($critique['titre']) ?></a>
-                        <span class="tableau-detail"><?= e($critique['pokemon']) ?></span>
-                    </th>
-                    <td data-titre="Note"><?= $critique['note'] ?> sur 5</td>
-                    <td data-titre="Likes"><?= $critique['nb_likes'] ?></td>
-                    <td data-titre="Date"><?= date_fr($critique['date_creation']) ?></td>
-                    <td data-titre="Statut"><span class="statut statut-<?= $critique['statut'] ?>"><?= NOMS_STATUTS[$critique['statut']] ?></span></td>
-                    <td class="tableau-actions">
-                        <a class="bouton bouton-second" href="modifier.php?id=<?= $critique['id'] ?>">Modifier</a>
-                        <?php require __DIR__ . '/partials/bouton_supprimer.php' ?>
-                    </td>
+                    <th scope="col">Critique</th>
+                    <th scope="col">Note</th>
+                    <th scope="col">Likes</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Statut</th>
+                    <th scope="col">Actions</th>
                 </tr>
-            <?php endforeach ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                <?php foreach ($critiques as $critique): ?>
+                    <tr>
+                        <th scope="row">
+                            <a href="critique.php?id=<?= $critique['id'] ?>"><?= e($critique['titre']) ?></a>
+                            <span class="tableau-detail"><?= e($critique['pokemon']) ?></span>
+                        </th>
+                        <td data-titre="Note"><?= $critique['note'] ?> sur 5</td>
+                        <td data-titre="Likes"><?= $critique['nb_likes'] ?></td>
+                        <td data-titre="Date"><?= date_fr($critique['date_creation']) ?></td>
+                        <td data-titre="Statut"><span class="statut statut-<?= $critique['statut'] ?>"><?= NOMS_STATUTS[$critique['statut']] ?></span></td>
+                        <td class="tableau-actions">
+                            <a class="bouton bouton-second" href="modifier.php?id=<?= $critique['id'] ?>">Modifier</a>
+                            <?php require __DIR__ . '/partials/bouton_supprimer.php' ?>
+                        </td>
+                    </tr>
+                <?php endforeach ?>
+            </tbody>
+        </table>
+    </section>
 <?php endif ?>
