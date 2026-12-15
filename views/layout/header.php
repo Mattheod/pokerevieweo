@@ -46,11 +46,11 @@ $actuel = fn (string ...$pages): string => in_array($page, $pages, true) ? ' ari
                     <p><?= e($moi['pseudo']) ?> <span class="menu-role"><?= NOMS_ROLES[$moi['role']] ?></span></p>
                     <form method="post" action="deconnexion.php">
                         <?= champ_csrf() ?>
-                        <button class="menu-bouton" type="submit">Se déconnecter</button>
+                        <button class="bouton-clair" type="submit">Se déconnecter</button>
                     </form>
                 <?php else: ?>
                     <a href="connexion.php"<?= $actuel('connexion.php') ?>>Connexion</a>
-                    <a class="menu-bouton" href="inscription.php"<?= $actuel('inscription.php') ?>>Créer un compte</a>
+                    <a class="bouton-clair" href="inscription.php"<?= $actuel('inscription.php') ?>>Créer un compte</a>
                 <?php endif ?>
             </div>
         </nav>

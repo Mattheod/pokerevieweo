@@ -1,6 +1,6 @@
 <div class="intro">
-    <h1>Que valent vraiment les Pokémon ?</h1>
-    <p>Des dresseurs donnent leur avis sur les 151 premiers, de une à cinq Poké Balls.</p>
+    <h1>Que vaut vraiment ton Pokémon préféré ?</h1>
+    <p>Des dresseurs et des champions d'arène donnent leur avis, de une à cinq Poké Balls.</p>
 </div>
 
 <div class="haut">
@@ -8,9 +8,11 @@
         <section class="une" aria-labelledby="titre-une">
             <h2 id="titre-une">À la une</h2>
             <div class="une-cartes">
+                <?php $une = true ?>
                 <?php foreach ($epinglees as $critique): ?>
                     <?php require __DIR__ . '/partials/carte.php' ?>
                 <?php endforeach ?>
+                <?php $une = false ?>
             </div>
         </section>
     <?php endif ?>
