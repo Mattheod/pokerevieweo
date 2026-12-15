@@ -523,6 +523,7 @@ legend { padding: 0 0 0.35rem; }
 .texte-contenu { display: grid; gap: 1.1rem; max-width: 42rem; font-size: 1.1rem; line-height: 1.7; }
 .texte-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
+#resultats[aria-busy="true"] .nombre::after { content: ", chargement"; }
 /* Choix de la note : les balles avant celle cochée se remplissent aussi. */
 .choix-note { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .choix-note label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; }

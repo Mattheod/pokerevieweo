@@ -84,7 +84,7 @@
     </form>
 
     <p class="masque" id="annonce" role="status"></p>
-    <div id="resultats">
+    <div id="resultats" tabindex="-1">
         <?php require __DIR__ . '/partials/liste.php' ?>
     </div>
 </section>
