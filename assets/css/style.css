@@ -293,19 +293,6 @@ legend { padding: 0 0 0.35rem; }
 .message-plein { display: grid; justify-items: start; gap: 1rem; padding: 2rem 0; max-width: 36rem; }
 .message-code { color: var(--rouge); font: 700 clamp(4.5rem, 20vw, 8rem)/0.9 var(--titres); }
 
-/* Notes : une Poké Ball dessinée avec deux dégradés. */
-.note { display: flex; gap: 0.2rem; }
-
-.ball {
-    flex: none;
-    width: 1.3rem;
-    height: 1.3rem;
-    border: 2px solid var(--encre);
-    border-radius: 50%;
-    background:
-        radial-gradient(circle, var(--blanc) 18%, var(--encre) 20% 32%, transparent 34%),
-        linear-gradient(var(--rouge) 43%, var(--encre) 43% 57%, var(--blanc) 57%);
-}
 /* Message affiché par JavaScript, en bas de l'écran. */
 .notification {
     position: fixed;
@@ -326,6 +313,19 @@ legend { padding: 0 0 0.35rem; }
 .notification a { color: inherit; font-weight: 600; }
 .notification :focus-visible { outline-color: var(--blanc); }
 
+/* Notes : une Poké Ball dessinée avec deux dégradés. */
+.note { display: flex; gap: 0.2rem; }
+
+.ball {
+    flex: none;
+    width: 1.3rem;
+    height: 1.3rem;
+    border: 2px solid var(--encre);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, var(--blanc) 18%, var(--encre) 20% 32%, transparent 34%),
+        linear-gradient(var(--rouge) 43%, var(--encre) 43% 57%, var(--blanc) 57%);
+}
 .ball-vide {
     border-color: #8a8e9b;
     background: linear-gradient(transparent 45%, #8a8e9b 45% 55%, transparent 55%);
@@ -402,6 +402,7 @@ legend { padding: 0 0 0.35rem; }
 
 .carte-image {
     position: relative;
+    isolation: isolate;
     aspect-ratio: 5 / 4;
     overflow: hidden;
     background: var(--teinte);
@@ -409,7 +410,7 @@ legend { padding: 0 0 0.35rem; }
     border-radius: 4px;
 }
 .carte-image img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 1.1rem 0.5rem 0.25rem; object-fit: contain; }
-.carte-image .types { position: absolute; left: 0.4rem; top: 0.4rem; right: 0.4rem; }
+.carte-image .types { position: absolute; left: 0.4rem; top: 0.4rem; right: 0.4rem; z-index: 1; }
 
 /* Reste visible si l'illustration ne se charge pas. */
 .carte-embleme { position: absolute; inset: 11%; width: 78%; height: 78%; color: var(--type); opacity: 0.3; }
@@ -468,6 +469,19 @@ legend { padding: 0 0 0.35rem; }
 .haut { display: grid; gap: 2rem; }
 .une-cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 
+/* Carte brillante : brillance.js fait suivre la souris au reflet. */
+.une .carte-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgb(255 255 255 / 0.75), transparent 40%),
+        linear-gradient(115deg, transparent 25%, rgb(255 214 90 / 0.45) 42%, rgb(120 225 255 / 0.45) 58%, transparent 75%);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.une .carte:hover .carte-image::after { opacity: 1; }
+
 .classement ol {
     counter-reset: rang;
     background: var(--blanc);
@@ -509,6 +523,7 @@ legend { padding: 0 0 0.35rem; }
 
 #resultats { scroll-margin-top: 1rem; transition: opacity 0.15s; }
 #resultats[aria-busy="true"] { opacity: 0.45; }
+#resultats[aria-busy="true"] .nombre::after { content: ", chargement"; }
 
 /* Avec JavaScript, la liste se met à jour toute seule : le bouton ne sert plus. */
 @media (scripting: enabled) {
@@ -536,7 +551,6 @@ legend { padding: 0 0 0.35rem; }
 .texte-contenu { display: grid; gap: 1.1rem; max-width: 42rem; font-size: 1.1rem; line-height: 1.7; }
 .texte-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-#resultats[aria-busy="true"] .nombre::after { content: ", chargement"; }
 /* Choix de la note : les balles avant celle cochée se remplissent aussi. */
 .choix-note { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .choix-note label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; }
