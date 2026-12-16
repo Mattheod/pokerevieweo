@@ -1,10 +1,3 @@
--- PokéRevieweo, script 2 sur 3 : données de démonstration.
--- À exécuter après 1_creation.sql.
---
--- Comptes et critiques sont fictifs : ce sont les personnages de la région de Kanto.
--- Mot de passe de tous les comptes : Pikachu2026!
--- Les hachages sont pourtant tous différents, car password_hash() ajoute un sel aléatoire.
-
 SET NAMES utf8mb4;
 USE pokerevieweo;
 
@@ -25,7 +18,6 @@ INSERT INTO user (id, pseudo, email, password, role) VALUES
 (14, 'Jessie', 'jessie@kanto.test', '$2y$10$XRhjVQaKnsOTk0JQ6Ks0T.ERk7fM6Bo.hdd9nrmmPcaRbidNYn53G', 1),
 (15, 'James', 'james@kanto.test', '$2y$10$o3hn.by8Xa.9t.0hLfSfWeIrsUXl3OAFsYNmSmVpypL3CfLymQkjm', 1);
 
--- Les catégories sont les 18 types.
 INSERT INTO categorie (id, nom) VALUES
 (1, 'Normal'),
 (2, 'Feu'),
@@ -46,7 +38,6 @@ INSERT INTO categorie (id, nom) VALUES
 (17, 'Acier'),
 (18, 'Fée');
 
--- Les 151 Pokémon de la première génération, avec leur numéro de Pokédex.
 INSERT INTO pokemon (id, nom) VALUES
 (1, 'Bulbizarre'), (2, 'Herbizarre'), (3, 'Florizarre'), (4, 'Salamèche'), (5, 'Reptincel'),
 (6, 'Dracaufeu'), (7, 'Carapuce'), (8, 'Carabaffe'), (9, 'Tortank'), (10, 'Chenipan'),
@@ -80,7 +71,6 @@ INSERT INTO pokemon (id, nom) VALUES
 (146, 'Sulfura'), (147, 'Minidraco'), (148, 'Draco'), (149, 'Dracolosse'), (150, 'Mewtwo'),
 (151, 'Mew');
 
--- statut : 0 masquée, 1 publiée, 2 épinglée
 INSERT INTO critique (id, id_user, id_pokemon, note, statut, date_creation, titre, contenu) VALUES
 -- Évoli, par ProfChen
 (1, 1, 133, 5, 2, '2026-11-16 09:12:00',

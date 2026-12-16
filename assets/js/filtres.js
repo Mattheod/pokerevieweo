@@ -1,4 +1,3 @@
-// Liste des critiques : recherche, filtres et pages sans recharger la page.
 import { creer } from './commun.js';
 
 const formulaire = document.querySelector('#filtres');
@@ -8,7 +7,6 @@ const annonce = document.querySelector('#annonce');
 let minuteur;
 let requete;
 
-// Dans le champ de recherche, on attend une pause de 250 ms avant d'interroger le serveur.
 formulaire.addEventListener('input', (evenement) => {
     clearTimeout(minuteur);
     minuteur = setTimeout(
@@ -23,11 +21,9 @@ formulaire.addEventListener('submit', (evenement) => {
     charger(lireFormulaire());
 });
 
-// « Page suivante » et « Effacer les filtres » sont de vrais liens, refaits à chaque chargement.
 resultats.addEventListener('click', async (evenement) => {
     const lien = evenement.target.closest('.pagination a, a[data-effacer]');
 
-    // Ctrl + clic garde son sens : ouvrir dans un nouvel onglet.
     if (!lien || evenement.ctrlKey || evenement.metaKey || evenement.shiftKey) {
         return;
     }
@@ -41,7 +37,6 @@ resultats.addEventListener('click', async (evenement) => {
     resultats.scrollIntoView();
 });
 
-// Seuls les filtres utilisés vont dans l'adresse : index.php?q=mew&note=4
 function lireFormulaire() {
     const parametres = new URLSearchParams(new FormData(formulaire));
 
@@ -64,7 +59,6 @@ function viderFormulaire() {
     type.value = '';
 }
 
-// PHP renvoie les cartes déjà prêtes : un seul modèle de carte pour tout le site.
 async function charger(parametres) {
     requete?.abort();
     requete = new AbortController();
@@ -80,7 +74,6 @@ async function charger(parametres) {
         resultats.innerHTML = await reponse.text();
         annoncer();
     } catch (erreur) {
-        // Annulée par une recherche plus récente, qui s'occupe de la suite.
         if (erreur.name === 'AbortError') {
             return;
         }
@@ -90,7 +83,6 @@ async function charger(parametres) {
     resultats.removeAttribute('aria-busy');
 }
 
-// Lu par les lecteurs d'écran : « 39 critiques, Page 2 sur 4 »
 function annoncer() {
     const textes = [...resultats.querySelectorAll('.nombre, .pagination p')];
     annonce.textContent = textes.map((p) => p.textContent).join(', ');

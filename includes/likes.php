@@ -1,7 +1,5 @@
 <?php
 
-// INSERT IGNORE n'ajoute rien si le like existe déjà (clé primaire sur les deux colonnes).
-// Aucune ligne ajoutée : c'était un deuxième clic, donc on retire le like.
 function basculer_like(int $idUser, int $idCritique): bool
 {
     $ajout = requete('INSERT IGNORE INTO `like` (id_user, id_critique) VALUES (?, ?)', [$idUser, $idCritique]);
@@ -17,7 +15,6 @@ function compter_likes(int $idCritique): int
     return (int) requete('SELECT COUNT(*) FROM `like` WHERE id_critique = ?', [$idCritique])->fetchColumn();
 }
 
-// Les likes du compte connecté sont lus une seule fois, pas une fois par carte.
 function a_like(int $idCritique): bool
 {
     static $ids = null;

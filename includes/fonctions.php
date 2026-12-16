@@ -11,21 +11,18 @@ function get(string $champ): string
     return is_string($valeur) ? trim($valeur) : '';
 }
 
-// Les navigateurs envoient \r\n pour un retour à la ligne : on garde \n, comme en JavaScript.
 function post(string $champ): string
 {
     $valeur = $_POST[$champ] ?? '';
     return is_string($valeur) ? trim(str_replace("\r\n", "\n", $valeur)) : '';
 }
 
-// Sans trim() : dans un mot de passe, un espace au début ou à la fin compte.
 function post_brut(string $champ): string
 {
     $valeur = $_POST[$champ] ?? '';
     return is_string($valeur) ? $valeur : '';
 }
 
-// « 12 » donne 12. Tout ce qui n'est pas un nombre entier donne 0.
 function entier($valeur): int
 {
     return (int) filter_var($valeur, FILTER_VALIDATE_INT);
@@ -42,7 +39,6 @@ function rediriger(string $url): void
     exit;
 }
 
-// Message gardé en session pour être affiché après une redirection.
 function flash(string $type, string $message): void
 {
     $_SESSION['flash'][] = ['type' => $type, 'message' => $message];
@@ -93,7 +89,6 @@ function date_fr(string $date): string
     return date('j', $temps) . ' ' . $mois[date('n', $temps) - 1] . ' ' . date('Y', $temps);
 }
 
-// Coupe entre deux mots.
 function extrait(string $texte, int $longueur): string
 {
     $texte = str_replace("\n", ' ', $texte);
@@ -104,7 +99,6 @@ function extrait(string $texte, int $longueur): string
     return rtrim(mb_substr($debut, 0, mb_strrpos($debut, ' ') ?: $longueur), ' ,;:.') . '…';
 }
 
-// « Électrik » devient « electrik » : nom de classe CSS et d'icône.
 function slug(string $nom): string
 {
     return strtr(mb_strtolower($nom), ['é' => 'e', 'è' => 'e']);
@@ -121,7 +115,6 @@ function image_pokemon(int $numero): string
         . $numero . '.png';
 }
 
-// Message sous un champ de formulaire. Le lecteur d'écran le lit avec le champ (aria-describedby).
 function erreur_champ(array $erreurs, string $champ): string
 {
     if (!isset($erreurs[$champ])) {
@@ -135,7 +128,6 @@ function attributs_erreur(array $erreurs, string $champ): string
     return isset($erreurs[$champ]) ? ' aria-invalid="true" aria-describedby="erreur-' . $champ . '"' : '';
 }
 
-// 4.6667 devient « 4,7 » et 5.0000 devient « 5 ».
 function moyenne_fr($moyenne): string
 {
     return str_replace(',0', '', number_format((float) $moyenne, 1, ',', ''));
@@ -154,7 +146,6 @@ function repondre_json(int $code, array $donnees): void
     exit;
 }
 
-// Petit dessin en pixels, celui des premiers jeux.
 function sprite_pokemon(int $numero): string
 {
     return 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' . $numero . '.png';

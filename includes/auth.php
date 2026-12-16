@@ -12,7 +12,6 @@ const NOMS_ROLES = [
 
 function connecter(int $id): void
 {
-    // Nouvel identifiant de session : celui d'avant la connexion ne sert plus à rien.
     session_regenerate_id(true);
     $_SESSION['id_user'] = $id;
 }
@@ -23,8 +22,6 @@ function deconnecter(): void
     session_regenerate_id(true);
 }
 
-// La session ne garde que l'id. Le compte est relu en base à chaque page :
-// un changement de rôle ou une suppression a un effet immédiat.
 function utilisateur(): ?array
 {
     static $utilisateur = null;
@@ -40,7 +37,6 @@ function est_connecte(): bool
     return utilisateur() !== null;
 }
 
-// Les rôles s'emboîtent : un administrateur (3) a aussi les droits d'un critique (2).
 function a_le_role(int $role): bool
 {
     return est_connecte() && utilisateur()['role'] >= $role;
@@ -60,7 +56,6 @@ function exiger_role(int $role): void
     }
 }
 
-// Page demandée avant la connexion. Elle ne sert qu'une fois.
 function page_retour(): string
 {
     $page = $_SESSION['retour'] ?? 'index.php';
@@ -68,14 +63,12 @@ function page_retour(): string
     return $page;
 }
 
-// Un critique gère ses critiques, un administrateur les gère toutes.
 function peut_gerer(array $critique): bool
 {
     return a_le_role(ROLE_ADMIN)
         || (a_le_role(ROLE_CRITIQUE) && $critique['id_user'] === utilisateur()['id']);
 }
 
-// Jeton secret placé dans nos formulaires : un autre site ne peut pas le deviner (faille CSRF).
 function jeton_csrf(): string
 {
     $_SESSION['csrf'] ??= bin2hex(random_bytes(32));

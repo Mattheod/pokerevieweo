@@ -1,5 +1,4 @@
 <?php
-// Appelée par likes.js : ajoute ou retire un like, répond en JSON.
 require __DIR__ . '/includes/init.php';
 
 if (!est_post()) {

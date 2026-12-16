@@ -1,4 +1,3 @@
-// Connexion et inscription : voir ce qu'on tape, et savoir tout de suite si ça convient.
 import { creer } from './commun.js';
 
 const champs = [...document.querySelectorAll('input[type="password"]')];
@@ -17,10 +16,8 @@ function montrer(visible) {
 
 bouton.addEventListener('click', () => montrer(motDePasse.type === 'password'));
 
-// Un champ resté en clair pourrait être retenu par la saisie automatique du navigateur.
 motDePasse.form.addEventListener('submit', () => montrer(false));
 
-// La page de connexion n'a pas de confirmation : la suite ne concerne que l'inscription.
 if (confirmation) {
     const aideLongueur = creer('p', 'aide');
     const aideConfirmation = creer('p', 'aide');

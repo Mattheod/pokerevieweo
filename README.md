@@ -40,9 +40,9 @@ Le mot de passe est le même pour tous : `Pikachu2026!`
 
 | Rôle | Email | Ce qu'on peut essayer |
 |---|---|---|
-| Administrateur | `chen@kanto.test` | Masquer une critique, l'épingler, changer un rôle |
-| Critique | `pierre@kanto.test` | Publier, modifier, supprimer, voir son tableau de bord |
-| Utilisateur | `sacha@kanto.test` | Liker une critique |
+| Administrateur | `jalil@boss.test` | Masquer une critique, l'épingler, changer un rôle |
+| Critique | `martin@pokemail.test` | Publier, modifier, supprimer, voir son tableau de bord |
+| Utilisateur | `mattheo@pokemail.test` | Liker une critique |
 
 Il y a quinze comptes en tout. Les autres sont dans la page Administration.
 
@@ -88,13 +88,6 @@ pokerevieweo/
 
 Une page lit la demande, appelle des fonctions de `includes/`, puis affiche une vue. Par exemple, `publier.php` vérifie le rôle, contrôle la saisie avec `valider_critique()`, enregistre avec `creer_critique()` et redirige vers la critique.
 
-## Pour aller plus loin
-
-- [Conception](docs/conception.md) : droits de chaque rôle, règles de gestion, MCD et MLD, choix techniques, sécurité
-- [Charte graphique](docs/charte-graphique.md) : couleurs, polices et raison de chaque choix
-- [Présentation](docs/presentation/soutenance.pptx) : les diapos de la soutenance, avec une [copie en PDF](docs/presentation/soutenance.pdf)
-- [Requêtes expliquées](sql/3_requetes.sql) : les requêtes importantes du site, à lancer une par une
-
 ## Crédits
 
-Site scolaire non officiel. Pokémon et les noms des Pokémon sont des marques de Nintendo, Creatures Inc. et GAME FREAK. Les illustrations sont chargées depuis [PokéAPI](https://pokeapi.co). Les critiques de départ sont des textes de démonstration, écrits au nom de personnages du jeu.
+Site scolaire non officiel, réalisé par une super équipe de développeurs très talentueux. Pokémon et les noms des Pokémon sont des marques de Nintendo, Creatures Inc. et GAME FREAK. Les illustrations sont chargées depuis [PokéAPI](https://pokeapi.co).

@@ -1,4 +1,3 @@
-# Réglages propres à chaque poste (mot de passe MySQL, port)
 includes/config.local.php
 
 .vscode/

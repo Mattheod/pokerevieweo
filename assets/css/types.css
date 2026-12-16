@@ -1,6 +1,3 @@
-/* Le code couleur des 18 types. --type : la couleur. --sur-type : le texte posé dessus,
-   blanc ou noir selon ce qui donne au moins 4,5 de contraste. */
-
 :root {
     --normal: #9fa19f;
     --feu: #dd2a1b;
@@ -41,7 +38,6 @@
 .type-acier { --type: var(--acier); --sur-type: var(--encre); }
 .type-fee { --type: var(--fee); --sur-type: var(--encre); }
 
-/* Deuxième type de la critique : il colore la moitié du cadre. */
 .second-normal { --second: var(--normal); }
 .second-feu { --second: var(--feu); }
 .second-eau { --second: var(--eau); }
