@@ -1,4 +1,3 @@
-// Une critique épinglée est une carte brillante : le reflet suit la souris.
 const sourisEtMouvement = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
 
 if (sourisEtMouvement.matches) {

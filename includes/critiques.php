@@ -13,14 +13,12 @@ const NOMS_STATUTS = [
     STATUT_EPINGLEE => 'Épinglée',
 ];
 
-// ORDER BY n'accepte pas de « ? » : le visiteur choisit dans cette liste, il n'écrit jamais de SQL.
 const TRIS = [
     'recentes' => ['nom' => 'Plus récentes', 'sql' => 'c.date_creation DESC'],
     'note' => ['nom' => 'Mieux notées', 'sql' => 'c.note DESC, c.date_creation DESC'],
     'likes' => ['nom' => 'Plus likées', 'sql' => 'nb_likes DESC, c.date_creation DESC'],
 ];
 
-// Début commun à toutes les lectures. « types » arrive sous la forme « Feu,Vol ».
 const SELECT_CRITIQUE = '
     SELECT c.*, u.pseudo, p.nom AS pokemon,
            (SELECT GROUP_CONCAT(t.nom ORDER BY t.id)
@@ -42,7 +40,6 @@ function lister_pokemon(): array
     return requete('SELECT id, nom FROM pokemon ORDER BY id')->fetchAll();
 }
 
-// Tout ce qui vient de l'adresse est ramené à une valeur permise.
 function lire_filtres(): array
 {
     return [
@@ -99,7 +96,6 @@ function filtres_actifs(array $filtres): bool
     return $filtres['q'] !== '' || $filtres['type'] > 0 || $filtres['note'] > 0;
 }
 
-// Adresse d'une page de la liste, filtres compris : index.php?type=2&page=3
 function url_liste(array $filtres, int $page): string
 {
     $parametres = array_filter([
@@ -125,7 +121,6 @@ function trouver_critique(int $id): ?array
     return requete(SELECT_CRITIQUE . 'WHERE c.id = ?', [$id])->fetch() ?: null;
 }
 
-// Une critique masquée reste visible pour son auteur et pour les administrateurs.
 function peut_voir(array $critique): bool
 {
     return $critique['statut'] !== STATUT_MASQUEE
@@ -164,7 +159,6 @@ function statistiques_auteur(int $idUser): array
     )->fetch();
 }
 
-// Un seul avis ne fait pas un classement : il en faut deux au moins.
 function classement_pokemon(): array
 {
     return requete(
@@ -189,7 +183,6 @@ function moyenne_pokemon(int $idPokemon): array
     )->fetch();
 }
 
-// Ce que le formulaire a envoyé. L'auteur et le statut n'en font pas partie.
 function lire_critique(): array
 {
     $types = $_POST['types'] ?? [];
@@ -233,8 +226,6 @@ function valider_critique(array $c): array
     return $erreurs;
 }
 
-// Transaction : la critique et ses types sont enregistrés ensemble, ou pas du tout.
-// Si une requête échoue, la page s'arrête avant commit() et MySQL annule le reste.
 function creer_critique(array $c, int $idUser): int
 {
     db()->beginTransaction();
@@ -274,13 +265,11 @@ function ids_types(int $idCritique): array
         ->fetchAll(PDO::FETCH_COLUMN);
 }
 
-// Ses types et ses likes partent avec elle (ON DELETE CASCADE dans la base).
 function supprimer_critique(int $id): void
 {
     requete('DELETE FROM critique WHERE id = ?', [$id]);
 }
 
-// Renvoie false quand les trois places à la une sont déjà prises.
 function changer_statut(int $id, int $statut): bool
 {
     if ($statut === STATUT_EPINGLEE) {

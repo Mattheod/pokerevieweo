@@ -1,14 +1,9 @@
-// Chargé sur toutes les pages : menu du téléphone, images, messages, envoi des formulaires.
-
-// textContent affiche du texte, jamais du HTML : un titre piégé reste inoffensif.
 export function creer(balise, classe = '', texte = '') {
     const element = document.createElement(balise);
     element.className = classe;
     element.textContent = texte;
     return element;
 }
-
-// Menu du téléphone
 
 const menu = document.querySelector('#menu');
 const boutonMenu = document.querySelector('.bouton-menu');
@@ -29,13 +24,10 @@ document.addEventListener('keydown', (evenement) => {
     }
 });
 
-// Images des Pokémon : si Internet est coupé, l'emblème du type reste seul sur la carte.
-
 for (const image of document.images) {
     image.classList.toggle('absente', image.complete && image.naturalWidth === 0);
 }
 
-// Ces deux événements ne remontent pas : « true » les attrape avant qu'ils arrivent sur l'image.
 document.addEventListener('error', surveillerImage, true);
 document.addEventListener('load', surveillerImage, true);
 
@@ -45,14 +37,11 @@ function surveillerImage(evenement) {
     }
 }
 
-// Messages en bas de l'écran
-
 const notification = creer('div', 'notification');
 notification.setAttribute('role', 'alert');
 notification.hidden = true;
 document.body.append(notification);
 
-// Le lien est facultatif : { texte: 'Se connecter', adresse: 'connexion.php' }
 export function notifier(message, lien = null) {
     const depart = document.activeElement;
     const texte = creer('p', '', message);
@@ -72,7 +61,7 @@ export function notifier(message, lien = null) {
     notification.hidden = false;
 }
 
-// Envoi des formulaires
+// Envoi formulaires
 
 document.addEventListener('submit', (evenement) => {
     const formulaire = evenement.target;
@@ -83,13 +72,11 @@ document.addEventListener('submit', (evenement) => {
     } else if (formulaire.dataset.envoye) {
         evenement.preventDefault();
     } else {
-        // Sans cette pause de 3 s, un double clic sur « Publier » créerait deux critiques.
         formulaire.dataset.envoye = 'oui';
         setTimeout(() => delete formulaire.dataset.envoye, 3000);
     }
 });
 
-// Une suppression demande confirmation : <form data-confirmer="La question">
 function demanderConfirmation(formulaire, bouton) {
     const fenetre = creer('dialog');
     const question = creer('p', '', formulaire.dataset.confirmer);
@@ -103,7 +90,6 @@ function demanderConfirmation(formulaire, bouton) {
 
     oui.addEventListener('click', () => {
         fenetre.close();
-        // Sans cet attribut, le formulaire part pour de bon.
         delete formulaire.dataset.confirmer;
         formulaire.requestSubmit(bouton);
     });

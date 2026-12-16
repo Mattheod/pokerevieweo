@@ -2,7 +2,6 @@
 
 function db(): PDO
 {
-    // static : une seule connexion, gardée pour toute la page.
     static $pdo = null;
 
     if ($pdo === null) {
@@ -18,7 +17,6 @@ function db(): PDO
     return $pdo;
 }
 
-// Les valeurs partent à part du SQL : une saisie ne peut jamais devenir une commande.
 function requete(string $sql, array $valeurs = []): PDOStatement
 {
     $requete = db()->prepare($sql);

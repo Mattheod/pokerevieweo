@@ -3,7 +3,6 @@ require __DIR__ . '/includes/init.php';
 
 exiger_role(ROLE_CRITIQUE);
 
-// Une suppression passe toujours par un formulaire, jamais par un simple lien.
 if (!est_post()) {
     erreur(404);
 }

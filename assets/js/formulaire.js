@@ -1,4 +1,3 @@
-// Publier ou modifier une critique : aperçu de la carte, deux types au plus, compteur.
 import { creer } from './commun.js';
 
 const formulaire = document.querySelector('#formulaire-critique');
@@ -10,7 +9,6 @@ const carte = apercu.querySelector('.carte');
 const image = creer('img');
 const compteur = creer('p', 'compteur');
 
-// Après une erreur de saisie, le texte n'est pas encore enregistré non plus.
 let modifie = document.querySelector('.champ-erreur') !== null;
 
 image.alt = '';
@@ -28,7 +26,6 @@ formulaire.addEventListener('submit', () => {
     modifie = false;
 });
 
-// Fermer la page en cours d'écriture : le navigateur demande confirmation.
 window.addEventListener('beforeunload', (evenement) => {
     if (modifie) {
         evenement.preventDefault();
@@ -49,7 +46,6 @@ function afficherPokemon() {
     carte.querySelector('.carte-nom').textContent = nom ?? 'Ton Pokémon';
     carte.querySelector('.carte-numero').textContent = numero ? `N° ${numero.padStart(3, '0')}` : '';
 
-    // data-image contient l'adresse de l'image numéro 0, qui sert de modèle.
     const adresse = apercu.dataset.image.replace('0.png', `${numero}.png`);
     image.hidden = numero === '';
     if (numero && image.src !== adresse) {
@@ -60,7 +56,6 @@ function afficherPokemon() {
 function afficherTypes() {
     const choisies = cases.filter((c) => c.checked);
 
-    // Deux types choisis : les autres cases se bloquent.
     for (const c of cases) {
         c.disabled = choisies.length >= 2 && !c.checked;
     }
@@ -77,7 +72,6 @@ function afficherTypes() {
         carte.classList.add(`second-${second}`);
     }
 
-    // L'étiquette de l'aperçu reprend l'icône et le nom de la case cochée.
     const etiquettes = choisies.map((c) => {
         const etiquette = creer('li', `type type-${c.dataset.type}`);
         etiquette.append(...c.nextElementSibling.cloneNode(true).childNodes);
@@ -98,7 +92,6 @@ function afficherTexte() {
     carte.querySelector('.carte-titre').textContent = titre.value.trim() || 'Ton titre';
     carte.querySelector('.carte-extrait').textContent = extrait(texte, 120) || 'Le début de ton texte.';
 
-    // [...texte] compte un emoji pour un seul caractère, comme mb_strlen() en PHP.
     const longueur = [...texte].length;
     const manque = contenu.minLength - longueur;
     compteur.textContent = manque > 0
@@ -106,7 +99,6 @@ function afficherTexte() {
         : `${longueur} caractères sur ${contenu.maxLength}`;
 }
 
-// Coupe entre deux mots, comme la fonction PHP du même nom.
 function extrait(texte, longueur) {
     if (texte.length <= longueur) {
         return texte;

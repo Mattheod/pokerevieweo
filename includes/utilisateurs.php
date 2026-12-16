@@ -6,14 +6,12 @@ function trouver_user(int $id): ?array
     return $user ?: null;
 }
 
-// La seule fonction qui lit le mot de passe haché : il ne sert qu'à la connexion.
 function trouver_user_par_email(string $email): ?array
 {
     $user = requete('SELECT id, pseudo, password FROM user WHERE email = ?', [$email])->fetch();
     return $user ?: null;
 }
 
-// Renvoie les erreurs rangées par champ. Tableau vide : tout est bon.
 function valider_inscription(string $pseudo, string $email, string $password, string $confirmation): array
 {
     $erreurs = [];
@@ -32,7 +30,6 @@ function valider_inscription(string $pseudo, string $email, string $password, st
         $erreurs['email'] = 'Un compte existe déjà avec cet email.';
     }
 
-    // bcrypt ignore tout ce qui dépasse 72 octets : mieux vaut le dire que couper en silence.
     if (mb_strlen($password) < 8) {
         $erreurs['password'] = 'Le mot de passe doit faire au moins 8 caractères.';
     } elseif (strlen($password) > 72) {
@@ -46,7 +43,6 @@ function valider_inscription(string $pseudo, string $email, string $password, st
     return $erreurs;
 }
 
-// Le rôle n'est pas un paramètre : tout nouveau compte est un simple utilisateur.
 function creer_user(string $pseudo, string $email, string $password): int
 {
     requete(
@@ -71,7 +67,6 @@ function changer_role(int $id, int $role): void
     requete('UPDATE user SET role = ? WHERE id = ?', [$role, $id]);
 }
 
-// Ses critiques et ses likes partent avec lui (ON DELETE CASCADE dans la base).
 function supprimer_user(int $id): void
 {
     requete('DELETE FROM user WHERE id = ?', [$id]);

@@ -1,4 +1,3 @@
-/* Dans Gill Sans, le 1 ressemble à un I : les chiffres viennent de Trebuchet. */
 @font-face {
     font-family: "Chiffres";
     font-weight: 700;
@@ -17,7 +16,6 @@
     --bord: #7a7e8b;
     --filet: #d5d7de;
 
-    /* Gill Sans est la police des cartes Pokémon. */
     --titres: "Chiffres", "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
     --texte: "Segoe UI", system-ui, sans-serif;
 
@@ -54,7 +52,6 @@ h1, h2, h3 {
     text-wrap: balance;
 }
 
-/* Un mot sans fin passe à la ligne au lieu de déborder, sauf dans les petits éléments. */
 main { overflow-wrap: anywhere; }
 .bouton, .like, .type, .statut, .onglets, .tableau thead, .tableau [data-titre="Note"] { white-space: nowrap; }
 
@@ -72,7 +69,6 @@ a:hover { color: var(--encre); }
 
 ::selection { background: var(--rouge); color: var(--blanc); }
 
-/* Lu par les lecteurs d'écran, invisible à l'écran. */
 .masque {
     position: absolute;
     width: 1px;
@@ -93,7 +89,6 @@ a:hover { color: var(--encre); }
 }
 .evitement:focus { top: 1rem; }
 
-/* En-tête : la moitié rouge de la Poké Ball, sa bande noire et son bouton. */
 .entete {
     position: relative;
     background: var(--rouge);
@@ -182,7 +177,6 @@ a:hover { color: var(--encre); }
 
 .bouton-menu { display: none; }
 
-/* Sans JavaScript, cette règle ne s'applique pas et le menu reste ouvert. */
 @media (max-width: 56rem) and (scripting: enabled) {
     .bouton-menu { display: inline-flex; }
     .menu:not(.ouvert) { display: none; }
@@ -193,7 +187,6 @@ a:hover { color: var(--encre); }
     .menu-compte .bouton-clair { width: 100%; justify-content: center; }
 }
 
-/* Page */
 .page {
     flex: 1;
     display: grid;
@@ -212,7 +205,6 @@ a:hover { color: var(--encre); }
 
 .etroit { display: grid; gap: 1.25rem; width: min(100%, 27rem); margin: auto; }
 
-/* Boutons */
 .bouton {
     display: inline-flex;
     align-items: center;
@@ -236,7 +228,6 @@ a:hover { color: var(--encre); }
 
 .bouton-danger { background: var(--blanc); border-color: var(--rouge); color: #b3192b; }
 
-/* Un bouton qui a l'allure d'un lien. */
 .lien {
     justify-self: start;
     min-height: 44px;
@@ -249,7 +240,6 @@ a:hover { color: var(--encre); }
 }
 .lien:hover { color: var(--encre); }
 
-/* Formulaires */
 .formulaire { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 
 .champ { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; align-content: start; }
@@ -274,7 +264,7 @@ legend { padding: 0 0 0.35rem; }
 
 .formulaire-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
 
-/* Messages */
+/* messages */
 .alerte { padding: 0.8rem 1rem; border: 1px solid; border-radius: var(--rayon); }
 .alerte-succes { background: #e6f4ec; color: #14603a; }
 .alerte-erreur { background: var(--rose); color: var(--rouge-fonce); }
@@ -293,7 +283,7 @@ legend { padding: 0 0 0.35rem; }
 .message-plein { display: grid; justify-items: start; gap: 1rem; padding: 2rem 0; max-width: 36rem; }
 .message-code { color: var(--rouge); font: 700 clamp(4.5rem, 20vw, 8rem)/0.9 var(--titres); }
 
-/* Message affiché par JavaScript, en bas de l'écran. */
+/* message javaScript */
 .notification {
     position: fixed;
     left: 50%;
@@ -313,7 +303,6 @@ legend { padding: 0 0 0.35rem; }
 .notification a { color: inherit; font-weight: 600; }
 .notification :focus-visible { outline-color: var(--blanc); }
 
-/* Notes : une Poké Ball dessinée avec deux dégradés. */
 .note { display: flex; flex-wrap: wrap; gap: 0.2rem; }
 
 .ball {
@@ -331,7 +320,6 @@ legend { padding: 0 0 0.35rem; }
     background: linear-gradient(transparent 45%, #8a8e9b 45% 55%, transparent 55%);
 }
 
-/* Types */
 .types { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 
 .type {
@@ -347,7 +335,6 @@ legend { padding: 0 0 0.35rem; }
 }
 .type svg { width: 1rem; height: 1rem; }
 
-/* Puces à cocher : le vrai bouton radio est caché, son étiquette le remplace. */
 .filtre-types { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 .puce { position: relative; }
@@ -377,7 +364,6 @@ legend { padding: 0 0 0.35rem; }
 .puce input:disabled { cursor: not-allowed; }
 .puce input:disabled + span { background: var(--papier); border-color: var(--filet); color: var(--gris); }
 
-/* Cartes : cadre à la couleur du type, coupé en deux quand il y en a deux. */
 .carte, .fiche {
     --type: var(--bord);
     --teinte: color-mix(in srgb, var(--type) 18%, white);
@@ -412,7 +398,6 @@ legend { padding: 0 0 0.35rem; }
 .carte-image img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 1.1rem 0.5rem 0.25rem; object-fit: contain; }
 .carte-image .types { position: absolute; left: 0.4rem; top: 0.4rem; right: 0.4rem; z-index: 1; }
 
-/* Reste visible si l'illustration ne se charge pas. */
 .carte-embleme { position: absolute; inset: 11%; width: 78%; height: 78%; color: var(--type); opacity: 0.3; }
 
 img.absente { visibility: hidden; }
@@ -438,7 +423,6 @@ img.absente { visibility: hidden; }
 }
 .carte-pied time { color: var(--gris); }
 
-/* Au-dessus du lien qui couvre la carte, pour rester cliquable. */
 .like {
     position: relative;
     z-index: 1;
@@ -468,11 +452,9 @@ img.absente { visibility: hidden; }
     gap: 1.25rem;
 }
 
-/* Haut de l'accueil */
 .haut { display: grid; gap: 2rem; }
 .une-cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 
-/* Carte brillante : brillance.js fait suivre la souris au reflet. */
 .une .carte-image::after {
     content: "";
     position: absolute;
@@ -514,7 +496,6 @@ img.absente { visibility: hidden; }
 .classement-note { grid-row: 1 / 3; grid-column: 4; font: 700 1.6rem/1 var(--titres); }
 .classement-avis { grid-row: 2; grid-column: 3; align-self: start; color: var(--gris); font-size: 0.85rem; }
 
-/* Filtres */
 .filtres {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -531,7 +512,7 @@ img.absente { visibility: hidden; }
 #resultats[aria-busy="true"] { opacity: 0.45; }
 #resultats[aria-busy="true"] .nombre::after { content: ", chargement"; }
 
-/* Avec JavaScript, la liste se met à jour toute seule : le bouton ne sert plus. */
+/*javaScript la liste se met à jour toute seule */
 @media (scripting: enabled) {
     .filtres-valider { display: none; }
 }
@@ -545,7 +526,6 @@ img.absente { visibility: hidden; }
     margin-top: 2rem;
 }
 
-/* Lecture d'une critique */
 .lecture { display: grid; gap: 2rem; align-items: start; }
 .fiche { display: grid; gap: 0.6rem; padding: 0.75rem; }
 .fiche .carte-nom { font-size: 1.6rem; }
@@ -557,7 +537,6 @@ img.absente { visibility: hidden; }
 .texte-contenu { display: grid; gap: 1.1rem; max-width: 42rem; font-size: 1.1rem; line-height: 1.7; }
 .texte-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-/* Choix de la note : les balles avant celle cochée se remplissent aussi. */
 .choix-note { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .choix-note label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; }
 .choix-note input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -573,7 +552,6 @@ img.absente { visibility: hidden; }
 
 .apercu { display: grid; gap: 0.75rem; align-self: start; max-width: 18rem; }
 
-/* Tableau de bord et administration */
 .titre-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 
 .bilan { display: flex; flex-wrap: wrap; gap: clamp(1rem, 5vw, 3.5rem); }
@@ -614,7 +592,6 @@ img.absente { visibility: hidden; }
 .statut-0 { background: var(--encre); border-color: var(--encre); color: var(--blanc); }
 .statut-2 { background: #fff3cf; border-color: var(--encre); }
 
-/* Fenêtre de confirmation */
 dialog {
     width: min(100% - 2rem, 28rem);
     padding: 1.5rem;
@@ -626,7 +603,6 @@ dialog::backdrop { background: rgb(27 28 34 / 0.7); }
 dialog p { margin-bottom: 1.25rem; font-size: 1.1rem; }
 dialog div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-/* Pied de page : la moitié blanche de la Poké Ball. */
 .pied { background: var(--blanc); border-top: 14px solid var(--encre); }
 .pied-contenu {
     display: grid;
@@ -638,7 +614,7 @@ dialog div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 }
 .pied-contenu p + p { color: var(--gris); max-width: 52rem; }
 
-/* Tablette et téléphone : la une défile du doigt, la carte suivante dépasse. */
+/* tablette et téléphone */
 @media (max-width: 52rem) {
     .une-cartes {
         grid-template-columns: none;
@@ -654,7 +630,7 @@ dialog div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
     .une-cartes .carte { scroll-snap-align: start; }
 }
 
-/* Tablette : le classement tient sur une ligne de cinq cases. */
+/* tablette */
 @media (min-width: 40.01rem) and (max-width: 70rem) {
     .classement ol { display: grid; grid-template-columns: repeat(5, 1fr); }
     .classement li + li { border-top: 0; border-left: 1px solid var(--filet); }
@@ -665,7 +641,7 @@ dialog div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
     .classement-note { grid-row: 3; grid-column: 2; }
 }
 
-/* Téléphone */
+/* téléphone */
 @media (max-width: 40rem) {
     /* Dans la liste, l'image passe à gauche pour garder des titres lisibles. */
     .grille .carte {
@@ -681,7 +657,6 @@ dialog div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
     .grille .carte-titre { font-size: 1.1rem; }
     .grille .carte-pied { font-size: 0.82rem; }
 
-    /* Si la police est agrandie, un bouton long passe sur deux lignes. */
     .bouton { white-space: normal; overflow-wrap: break-word; }
 
     .filtres .filtre-types {
@@ -692,7 +667,7 @@ dialog div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
     }
 }
 
-/* Petits écrans : chaque ligne du tableau devient un bloc. */
+/* petits écrans */
 @media (max-width: 60rem) {
     .tableau thead { display: none; }
     .tableau, .tableau tbody, .tableau tr, .tableau th, .tableau td { display: block; }
