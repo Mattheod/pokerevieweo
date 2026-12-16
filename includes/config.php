@@ -3,7 +3,9 @@
 // à côté de ce fichier : il renvoie seulement les valeurs à changer.
 
 $config = [
-    'hote' => 'localhost',
+    // Pas « localhost » : Windows l'essaie d'abord en IPv6, et chaque page attend
+    // 2 secondes quand MySQL n'écoute qu'en IPv4.
+    'hote' => '127.0.0.1',
     'port' => 3306,
     'base' => 'pokerevieweo',
     'utilisateur' => 'root',
