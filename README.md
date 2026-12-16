@@ -64,6 +64,14 @@ Les deux bonus réalisés sont les likes et les critiques épinglées. Nous n'av
 
 ![Le site sur téléphone](docs/captures/telephone.png)
 
+## Base de données
+
+En noir, le schéma donné dans le sujet. En rouge, nos ajouts : les Pokémon, et le statut d'une critique (0 masquée, 1 publiée, 2 épinglée).
+
+![Le MCD : quatre entités et quatre associations](docs/mcd.png)
+
+![Le MLD : six tables et leurs clés](docs/mld.png)
+
 ## Qui a fait quoi
 
 | Membre | Partie | Fichiers principaux |
@@ -82,8 +90,8 @@ pokerevieweo/
   includes/    les fonctions PHP : base de données, comptes, critiques, likes
   views/       le HTML des pages, sans requête SQL
   assets/      CSS, JavaScript et icônes
-  sql/         création de la base, données de départ, requêtes expliquées
-  docs/        conception, charte graphique, captures, présentation
+  sql/         création de la base, données de départ, principales requêtes
+  docs/        MCD, MLD et captures d'écran
 ```
 
 Une page lit la demande, appelle des fonctions de `includes/`, puis affiche une vue. Par exemple, `publier.php` vérifie le rôle, contrôle la saisie avec `valider_critique()`, enregistre avec `creer_critique()` et redirige vers la critique.

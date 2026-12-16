@@ -2,8 +2,8 @@ SET NAMES utf8mb4;
 USE pokerevieweo;
 
 INSERT INTO user (id, pseudo, email, password, role) VALUES
-(1, 'ProfChen', 'chen@kanto.test', '$2y$10$bQ.YHBLICep/5VvXJvbU4eflbhDRPep/6HhT9.U/UDE8QmphN96ii', 3),
-(2, 'Pierre', 'pierre@kanto.test', '$2y$10$YySog/qYH5X5zkjk/GrgFO1eDJ.vRp6AVS/iObmErAHOFVsoArJ5a', 2),
+(1, 'Jalil', 'jalil@boss.test', '$2y$10$bQ.YHBLICep/5VvXJvbU4eflbhDRPep/6HhT9.U/UDE8QmphN96ii', 3),
+(2, 'Martin', 'martin@pokemail.test', '$2y$10$YySog/qYH5X5zkjk/GrgFO1eDJ.vRp6AVS/iObmErAHOFVsoArJ5a', 2),
 (3, 'Ondine', 'ondine@kanto.test', '$2y$10$QcN4DAdh7m542tfu.VaENupQB.z81f4HuLnVIySrxMEzG4V7J9CUe', 2),
 (4, 'MajorBob', 'bob@kanto.test', '$2y$10$dN8AW3vl2/a.GIv0qSC3/e5Ty6KBJaPXvBwrhHe1UjswayHp6V0ga', 2),
 (5, 'Erika', 'erika@kanto.test', '$2y$10$x4sMobt1VT0nuJdrRoHUEOTmwa2DWcz8R1IT/.GU/Q3VU33U73Qtm', 2),
@@ -12,7 +12,7 @@ INSERT INTO user (id, pseudo, email, password, role) VALUES
 (8, 'Auguste', 'auguste@kanto.test', '$2y$10$Un50OiWFJWV4TbnQavBGrez8PpLzpsFxxJrPOGREeMDE0/GJNS8B2', 2),
 (9, 'Giovanni', 'giovanni@kanto.test', '$2y$10$NDLc4Zics4TS5HmH27n9Z.yMEF5.MTojpz/XR2SPiGQTrWLFlxQ8i', 2),
 (10, 'Peter', 'peter@kanto.test', '$2y$10$nMU/oDPu6yad6My13y7TF.V95tTUyQuY/cDaHz8.LZQNgCJYcWghG', 2),
-(11, 'Sacha', 'sacha@kanto.test', '$2y$10$zVQKDN/eoZa1GdY7baguzOGREwbW33EPQVOenNREMx.aVlJLQ3bSG', 1),
+(11, 'Mattheo', 'mattheo@pokemail.test', '$2y$10$zVQKDN/eoZa1GdY7baguzOGREwbW33EPQVOenNREMx.aVlJLQ3bSG', 1),
 (12, 'Régis', 'regis@kanto.test', '$2y$10$7txzv0ivxZoecCHuQL/RtuU6t9nJaigMTUvTt8fAEjCqP3bqIrKfG', 1),
 (13, 'Joëlle', 'joelle@kanto.test', '$2y$10$pOULkFqVxIBGuwVWHsT62euL1vBvbxFST61P0X7e8G.QEprvfI6Ti', 1),
 (14, 'Jessie', 'jessie@kanto.test', '$2y$10$XRhjVQaKnsOTk0JQ6Ks0T.ERk7fM6Bo.hdd9nrmmPcaRbidNYn53G', 1),
@@ -72,12 +72,12 @@ INSERT INTO pokemon (id, nom) VALUES
 (151, 'Mew');
 
 INSERT INTO critique (id, id_user, id_pokemon, note, statut, date_creation, titre, contenu) VALUES
--- Évoli, par ProfChen
+-- Évoli, par Jalil
 (1, 1, 133, 5, 2, '2026-11-16 09:12:00',
 'Huit évolutions, aucune mauvaise',
 'On me demande souvent quel Pokémon offrir à un enfant qui débute. Je réponds Évoli, puis je pose une question : qu''est-ce que tu aimes ? Avec une pierre, il devient Aquali, Voltali ou Pyroli. Les cinq autres évolutions demandent de l''affection, un lieu précis ou un peu de patience.
 
-Ses statistiques de départ sont modestes, et il faut le savoir avant de l''envoyer contre un champion d''arène. J''avais donné le mien à mon petit-fils, qui l''a oublié au labo. Je m''en suis occupé trois ans et il dort encore sur mes dossiers.'),
+Ses statistiques de départ sont modestes, et il faut le savoir avant de l''envoyer contre un champion d''arène. J''avais offert le mien à un ami, qui l''a oublié chez moi. Je m''en suis occupé trois ans et il dort encore sur mes dossiers.'),
 
 -- Dracaufeu, par Auguste
 (2, 8, 6, 4, 2, '2026-11-17 18:40:00',
@@ -88,10 +88,10 @@ Son problème, c''est la roche. Feu et Vol y sont tous les deux sensibles, donc 
 
 Et non, il n''est pas de type Dragon. Regardez les deux étiquettes en haut de la carte. Je garde la cinquième Poké Ball pour le jour où il saura esquiver un caillou.'),
 
--- Onix, par Pierre
+-- Onix, par Martin
 (3, 2, 95, 4, 1, '2026-11-18 08:30:00',
 'Presque neuf mètres de roche, l''attaque d''un Roucool',
-'Onix est le premier Pokémon que je montre aux dresseurs qui entrent dans mon arène, et la moitié d''entre eux fait demi-tour. Sa Défense de base est de 160, les attaques physiques glissent dessus.
+'Onix est le premier Pokémon que je montre à mes adversaires, et la moitié d''entre eux fait demi-tour. Sa Défense de base est de 160, les attaques physiques glissent dessus.
 
 Il faut être honnête pour le reste : son Attaque est de 45, exactement comme Roucool, et une attaque Eau ou Plante lui inflige quatre fois les dégâts. Je l''envoie poser Piège de Roc et encaisser un tour ou deux, puis je passe la main. Aucun autre Pokémon ne remplit une arène comme lui.'),
 
@@ -104,7 +104,7 @@ Il faut le porter jusqu''au niveau 20. Tu l''envoies en premier, tu le rappelles
 
 Je retire une Poké Ball parce que les dix-neuf premiers niveaux sont vraiment longs.'),
 
--- Racaillou, par Pierre
+-- Racaillou, par Martin
 (5, 2, 74, 3, 1, '2026-11-20 12:15:00',
 'Un bon début, sauf quand il pleut',
 'Je le recommande aux débutants qui acceptent de perdre contre tout ce qui nage. Avec 100 en Défense dès le départ, il bloque les Roucool et les Rattata de la région sans effort.
@@ -146,12 +146,12 @@ Son seul défaut est sa défense : un Triopikeur bien placé le met au tapis. Il
 
 J''en connais un qui fait exception. Il voyage sur l''épaule d''un gamin à casquette, et je n''ai toujours pas compris comment il a battu mon Raichu.'),
 
--- Pikachu, par ProfChen
+-- Pikachu, par Jalil
 (11, 1, 25, 5, 1, '2026-11-26 11:30:00',
 'Il refuse d''entrer dans sa Poké Ball, et il a raison',
-'Le premier jour, ce Pikachu a électrocuté son dresseur, un vélo et une partie de mon labo. Il refuse encore sa Poké Ball aujourd''hui.
+'Le premier jour, ce Pikachu a électrocuté son dresseur et un vélo. Il refuse encore sa Poké Ball aujourd''hui.
 
-Je lui mets cinq pour une raison scientifique : c''est le meilleur exemple que je connaisse de ce qu''un Pokémon peut faire quand il a choisi son humain. Les chiffres du Pokédex disent qu''il devrait perdre contre un Onix. Je les ai fait vérifier, ils sont justes, et il a quand même gagné.'),
+Je lui mets cinq pour une seule raison : c''est le meilleur exemple que je connaisse de ce qu''un Pokémon peut faire quand il a choisi son humain. Les chiffres du Pokédex disent qu''il devrait perdre contre un Onix. Je les ai vérifiés, ils sont justes, et il a quand même gagné.'),
 
 -- Pikachu, par Ondine
 (12, 3, 25, 3, 1, '2026-11-27 19:45:00',
@@ -174,7 +174,7 @@ Il craint le feu, la glace, le vol, les attaques Psy et les gens pressés. Un co
 
 En combat, il encaisse, il utilise Repos, il se réveille en pleine forme et il écrase ce qui reste. Je l''ai réveillé une fois avec une Poké Flûte, pour voir. Il m''a regardée sans colère, avec une grande déception, et je ne recommencerai pas.'),
 
--- Ronflex, par Pierre
+-- Ronflex, par Martin
 (15, 2, 143, 5, 1, '2026-11-30 19:00:00',
 'J''ai dû agrandir la cuisine',
 'Je cuisine pour mes Pokémon tous les jours, et Ronflex est le seul qui m''ait fait douter. Le premier soir, il a mangé le dîner, les réserves et le sac qui les contenait.
@@ -258,10 +258,10 @@ Consigne de sécurité : une attaque Sol lui fait quatre fois les dégâts, on n
 
 En attendant, le petit Évoli suit les nageurs au bord de mon bassin. Il a peur de l''eau et il y va quand même. Cinq Poké Balls pour le courage. Celui d''Auguste finira en Pyroli, on ne peut pas sauver tout le monde.'),
 
--- Mackogneur, par Pierre
+-- Mackogneur, par Martin
 (27, 2, 68, 4, 1, '2026-12-09 18:18:00',
 'Quatre bras, et il porte les courses',
-'En combat, il enchaîne les coups sans laisser respirer. Le soir, il m''aide à remettre en place les rochers de l''arène. Avec 130 en Attaque, il tape presque trois fois plus fort que mon Onix.
+'En combat, il enchaîne les coups sans laisser respirer. Le soir, il m''aide à déplacer les meubles. Avec 130 en Attaque, il tape presque trois fois plus fort que mon Onix.
 
 Grâce au talent Annule Garde, ses attaques ne ratent plus jamais. Celles des autres non plus, il faut y penser avant de l''envoyer contre un type Psy. Il casse environ une tasse par jour.'),
 
@@ -314,14 +314,14 @@ Il a 134 en Attaque, et le talent Multiécaille divise par deux les dégâts du 
 
 Sous sa forme habituelle, il reste un des meilleurs attaquants spéciaux de Kanto, à condition de lui éviter les rochers. Le mien vole devant, Dracolosse râle derrière.'),
 
--- Dracaufeu, par Pierre
+-- Dracaufeu, par Martin
 (35, 2, 6, 3, 1, '2026-12-13 08:20:00',
 'Merci pour les victoires faciles',
-'Beaucoup de dresseurs choisissent Salamèche, traversent la forêt, puis arrivent devant mon arène de type Roche. Je les vois réfléchir et je leur prépare un thé.
+'Beaucoup de dresseurs choisissent Salamèche, traversent la forêt, puis tombent sur mon équipe de type Roche. Je les vois réfléchir et je leur prépare un thé.
 
 Une fois évolué, Dracaufeu est magnifique, je ne dis pas le contraire. Mais un Éboulement suffit, et je n''ai même pas besoin de mon meilleur Pokémon. Trois Poké Balls, avec une pensée pour ceux qui ont recommencé la partie.'),
 
--- Artikodin, par ProfChen
+-- Artikodin, par Jalil
 (36, 1, 144, 4, 1, '2026-12-13 14:00:00',
 'Observé une fois, de loin, avec trois pulls',
 'Il apparaît aux voyageurs perdus dans les montagnes, juste avant le blizzard. J''ai passé deux hivers aux Îles Écume pour remplir une page du Pokédex.
@@ -342,12 +342,12 @@ Avec 48 partout, il ne vaut pas grand-chose tout seul et devient redoutable dès
 
 Il faut le protéger du feu et surtout des pierres, qui lui infligent quatre fois les dégâts. Échangé avec une Peau Métal, il devient Cizayox et perd en vitesse ce qu''il gagne en solidité. Je préfère le garder ainsi, pour le bruit que l''on n''entend pas.'),
 
--- Mew, par ProfChen
+-- Mew, par Jalil
 (39, 1, 151, 5, 1, '2026-12-14 09:30:00',
 'Je n''y croyais pas non plus',
 'Pendant des années, des dresseurs m''ont juré qu''il se cachait sous un camion à Carmin-sur-Mer. J''ai fait déplacer le camion, il n''y est pas.
 
-Ses six statistiques sont à 100, et il peut apprendre presque toutes les capacités que l''on enseigne à un Pokémon. Chaque combat est donc une surprise, même pour son dresseur. Je l''ai aperçu une seule fois au-dessus du labo. Je n''ai pas pris de photo, j''étais trop occupé à lui faire signe.'),
+Ses six statistiques sont à 100, et il peut apprendre presque toutes les capacités que l''on enseigne à un Pokémon. Chaque combat est donc une surprise, même pour son dresseur. Je l''ai aperçu une seule fois au-dessus de Bourg Palette. Je n''ai pas pris de photo, j''étais trop occupé à lui faire signe.'),
 
 -- Mélofée, par Erika
 (40, 5, 35, 4, 1, '2026-12-14 16:45:00',
