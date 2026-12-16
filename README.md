@@ -14,7 +14,7 @@ Projet Web BTC 1re année, IPSSI, groupe 6.
    git clone https://github.com/Mattheod/pokerevieweo.git
    ```
 
-2. Démarrer WampServer et ouvrir phpMyAdmin (`http://localhost/phpmyadmin`). Se connecter avec l'utilisateur `root`, sans mot de passe, sur le serveur MySQL.
+2. Démarrer WampServer, ouvrir `http://localhost` et choisir le phpMyAdmin le plus récent, sous « Vos Alias ». Se connecter avec l'utilisateur `root`, sans mot de passe, sur le serveur MySQL.
 3. Dans l'onglet **Importer**, envoyer `sql/1_creation.sql`, puis `sql/2_donnees.sql`. Le premier script crée la base, le second la remplit.
 4. Ouvrir `http://localhost/pokerevieweo/`.
 
